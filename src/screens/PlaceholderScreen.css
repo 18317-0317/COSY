@@ -1,0 +1,8 @@
+.placeholder-screen { display: grid; min-height: calc(100svh - 108px); padding: 24px; place-items: center; }
+.placeholder-card { width: min(100%, 440px); padding: 38px 26px; border-radius: 28px; background: #fff; box-shadow: 0 15px 35px rgba(37, 30, 44, .09); text-align: center; }
+.placeholder-icon { display: grid; width: 58px; height: 58px; margin: 0 auto 20px; place-items: center; border-radius: 19px; background: #f1e9ff; color: #9b5cf2; }
+.placeholder-card .eyebrow { color: #9b5cf2; }
+.placeholder-card h1 { margin-bottom: 12px; font-size: 42px; color: #242126; }
+.placeholder-card > p:not(.eyebrow) { margin-bottom: 26px; color: #6f6a75; line-height: 1.5; }
+.placeholder-card button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 19px; border: 0; border-radius: 999px; background: #9b5cf2; color: #fff; font-weight: 700; transition: transform 180ms ease, background-color 180ms ease; }
+.placeholder-card button:hover { background: #8d44f2; transform: translateY(-2px); }
