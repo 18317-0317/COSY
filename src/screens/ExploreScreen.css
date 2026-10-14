@@ -1,0 +1,20 @@
+.explore-screen { padding-top: 36px; }
+.search-field { display: flex; height: 51px; align-items: center; gap: 11px; padding: 0 17px; border: 1px solid #ddd7e4; border-radius: 999px; background: #fff; color: #6f6a75; }
+.search-field:focus-within { border-color: #9b5cf2; box-shadow: 0 0 0 3px rgba(155, 92, 242, .15); }
+.search-field input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: #242126; font-size: 12px; }
+.search-field input::placeholder { color: #99939f; }
+.screen-status { min-height: 18px; margin: 8px 1px 0; color: #6f6a75; font-size: 11px; line-height: 1.3; }
+.discover-section { margin-top: 25px; }
+.discover-section h2 { margin-bottom: 15px; color: #242126; font-size: 24px; line-height: 1; letter-spacing: -.045em; }
+.room-scroll { display: grid; grid-auto-columns: minmax(119px, 1fr); grid-auto-flow: column; gap: 10px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; }
+.room-tile { display: flex; height: 143px; align-items: flex-end; padding: 11px; border: 0; border-radius: 18px; background-position: center; background-size: cover; color: #fff; text-align: left; font-size: 12px; font-weight: 750; transition: transform 180ms ease, box-shadow 180ms ease; }
+.room-tile:hover { box-shadow: 0 8px 17px rgba(37, 30, 44, .17); transform: translateY(-2px); }
+.style-list { display: flex; flex-wrap: wrap; gap: 9px; }
+.style-list button { display: inline-flex; min-height: 34px; align-items: center; gap: 6px; padding: 0 12px; border: 0; border-radius: 999px; background: #f0edf4; color: #3a353e; font-size: 11px; transition: background-color 180ms ease, color 180ms ease; }
+.style-list button:hover { background: #e8dcff; color: #651335; }
+.popular-section { margin-top: 34px; }
+.popular-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.popular-card { overflow: hidden; padding: 0; border: 0; border-radius: 18px; background: transparent; color: #242126; text-align: left; font-size: 12px; font-weight: 700; }
+.popular-card img { display: block; width: 100%; height: 142px; margin-bottom: 9px; border-radius: 18px; object-fit: cover; transition: transform 180ms ease; }
+.popular-card:hover img { transform: scale(1.025); }
+@media (min-width: 700px) { .explore-screen { max-width: 900px; } .room-scroll { grid-auto-flow: initial; grid-template-columns: repeat(3, 1fr); overflow: visible; } .room-tile { height: 190px; } .popular-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

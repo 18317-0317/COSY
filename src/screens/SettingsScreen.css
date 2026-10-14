@@ -1,0 +1,13 @@
+.settings-screen { padding-top: 36px; }
+.settings-group { margin-top: 26px; }
+.settings-group h2 { margin: 0 0 10px; color: #8b8590; font-family: inherit; font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.setting-row { display: flex; width: 100%; min-height: 59px; align-items: center; gap: 12px; padding: 8px 1px; border: 0; border-bottom: 1px solid #ded8e3; background: transparent; color: #242126; text-align: left; transition: color 180ms ease, background-color 180ms ease; }
+.setting-row:hover { color: #9b5cf2; }
+.setting-row__icon { display: grid; width: 37px; height: 37px; flex: 0 0 auto; place-items: center; border-radius: 12px; background: #f1eaff; color: #9b5cf2; }
+.setting-row__copy { display: grid; gap: 3px; flex: 1; }
+.setting-row__copy strong { font-size: 12px; font-weight: 750; }
+.setting-row__copy small { color: #6f6a75; font-size: 10px; }
+.setting-row--destructive { color: #b65240; }
+.setting-row--destructive .setting-row__icon { background: #fcebe6; color: #b65240; }
+.settings-group--about { padding-bottom: 22px; }
+@media (min-width: 700px) { .settings-screen { max-width: 700px; } }
