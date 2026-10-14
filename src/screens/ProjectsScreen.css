@@ -7,6 +7,8 @@
 .header-action { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 50%; background: #9b5cf2; color: #fff; box-shadow: 0 9px 20px rgba(104, 57, 177, .21); transition: transform 180ms ease, background-color 180ms ease; }
 .header-action:hover { background: #8d44f2; transform: translateY(-2px); }
 .sample-note { margin: -7px 0 19px; padding: 10px 12px; border-radius: 12px; background: #f1e9ff; color: #6f6a75; font-size: 11px; line-height: 1.35; }
+.gesture-placement-entry { display: flex; width: 100%; min-height: 49px; align-items: center; justify-content: center; gap: 9px; margin: -7px 0 19px; border: 0; border-radius: 16px; background: #9b5cf2; box-shadow: 0 10px 20px rgba(104, 57, 177, .2); color: #fff; font-size: 13px; font-weight: 750; transition: transform 180ms ease, background-color 180ms ease; }
+.gesture-placement-entry:hover { background: #8d44f2; transform: translateY(-2px); }
 .projects-list { display: grid; gap: 20px; }
 .large-project-card { overflow: hidden; border: 1px solid #e3dde9; border-radius: 23px; background: #fff; box-shadow: 0 10px 25px rgba(37, 30, 44, .04); }
 .large-project-card__image { position: relative; height: 190px; }
