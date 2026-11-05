@@ -1,27 +1,172 @@
-export type Landmark = { x: number; y: number; z: number }
-export type GestureSignal = { kind: 'scale' | 'rotate' | 'place' | 'lock' | 'unlock' | 'neutral'; value?: number; confidence: number }
 
-const distance = (a: Landmark, b: Landmark) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z)
-const average = (values: number[]) => values.reduce((total, value) => total + value, 0) / values.length
-
-export function getHandMetrics(points: Landmark[]) {
-  const palm = Math.max(distance(points[0], points[9]), 0.001)
-  const openness = average([4, 8, 12, 16, 20].map((tip) => distance(points[0], points[tip]) / palm))
-  const fingerExtension = average([8, 12, 16, 20].map((tip, index) => distance(points[0], points[tip]) / Math.max(distance(points[0], points[[5, 9, 13, 17][index]]), 0.001)))
-  const angle = Math.atan2(points[9].y - points[0].y, points[9].x - points[0].x)
-  const folded = [8, 12, 16, 20].every((tip) => distance(points[0], points[tip]) < palm * 1.35)
-  const thumbUp = folded && points[4].y < points[0].y - palm * .55
-  const thumbDown = folded && points[4].y > points[0].y + palm * .55
-  return { openness, fingerExtension, angle, folded, thumbUp, thumbDown }
+export type Landmark = {
+  x: number
+  y: number
+  z: number
 }
 
-export function detectGesture(points: Landmark[], previousAngle?: number): GestureSignal {
+export type GestureKind =
+  | 'open'
+  | 'fist'
+  | 'thumb-up'
+  | 'thumb-down'
+  | 'neutral'
+
+export type GestureSignal = {
+  kind: GestureKind
+  openness: number
+  angle: number
+  confidence: number
+}
+
+const distance = (a: Landmark, b: Landmark): number =>
+  Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z)
+
+const average = (values: number[]): number =>
+  values.reduce((total, value) => total + value, 0) / values.length
+
+const isFingerExtended = (
+  points: Landmark[],
+  tip: number,
+  pip: number,
+  mcp: number,
+): boolean => {
+  const wrist = points[0]
+  const tipDistance = distance(wrist, points[tip])
+  const pipDistance = distance(wrist, points[pip])
+  const mcpDistance = distance(wrist, points[mcp])
+
+  return tipDistance > pipDistance * 1.08 &&
+    tipDistance > mcpDistance * 1.45
+}
+
+export function getHandMetrics(points: Landmark[]) {
+  if (points.length < 21) {
+    return {
+      openness: 0,
+      fingerExtension: 0,
+      angle: 0,
+      extendedFingers: 0,
+      thumbExtended: false,
+      folded: false,
+      openPalm: false,
+      thumbUp: false,
+      thumbDown: false,
+    }
+  }
+
+  const wrist = points[0]
+  const middleMcp = points[9]
+  const palmSize = Math.max(distance(wrist, middleMcp), 0.001)
+
+  const fingerTips = [4, 8, 12, 16, 20]
+
+  const openness = average(
+    fingerTips.map((tip) => distance(wrist, points[tip]) / palmSize),
+  )
+
+  const fingers = [
+    isFingerExtended(points, 8, 6, 5),
+    isFingerExtended(points, 12, 10, 9),
+    isFingerExtended(points, 16, 14, 13),
+    isFingerExtended(points, 20, 18, 17),
+  ]
+
+  const extendedFingers = fingers.filter(Boolean).length
+
+  const thumbExtended =
+    distance(points[4], points[2]) >
+    distance(points[3], points[2]) * 1.12
+
+  const folded = extendedFingers === 0 && !thumbExtended
+
+  const openPalm = extendedFingers >= 3 && openness > 1.45
+
+  // A thumb gesture requires the four fingers to be folded.
+  // Vertical direction is based on image coordinates:
+  // smaller y means higher on the image.
+  const fourFingersFolded = extendedFingers === 0
+
+  const thumbUp =
+    fourFingersFolded &&
+    thumbExtended &&
+    points[4].y < wrist.y - palmSize * 0.35
+
+  const thumbDown =
+    fourFingersFolded &&
+    thumbExtended &&
+    points[4].y > wrist.y + palmSize * 0.35
+
+  const angle = Math.atan2(
+    middleMcp.y - wrist.y,
+    middleMcp.x - wrist.x,
+  )
+
+  return {
+    openness,
+    fingerExtension: extendedFingers,
+    angle,
+    extendedFingers,
+    thumbExtended,
+    folded,
+    openPalm,
+    thumbUp,
+    thumbDown,
+  }
+}
+
+export function detectGesture(points: Landmark[]): GestureSignal {
   const metrics = getHandMetrics(points)
-  if (metrics.thumbUp) return { kind: 'lock', confidence: .9 }
-  if (metrics.thumbDown) return { kind: 'unlock', confidence: .9 }
-  if (metrics.folded) return { kind: 'place', confidence: .85 }
-  const rotationChange = previousAngle === undefined ? 0 : Math.atan2(Math.sin(metrics.angle - previousAngle), Math.cos(metrics.angle - previousAngle))
-  if (metrics.fingerExtension > 1.62 && Math.abs(rotationChange) > .045) return { kind: 'rotate', value: rotationChange, confidence: .72 }
-  if (metrics.fingerExtension > 1.48) return { kind: 'scale', value: metrics.openness, confidence: .7 }
-  return { kind: 'neutral', confidence: .4 }
+
+  if (points.length < 21) {
+    return {
+      kind: 'neutral',
+      openness: 0,
+      angle: 0,
+      confidence: 0,
+    }
+  }
+
+  if (metrics.thumbUp) {
+    return {
+      kind: 'thumb-up',
+      openness: metrics.openness,
+      angle: metrics.angle,
+      confidence: 0.85,
+    }
+  }
+
+  if (metrics.thumbDown) {
+    return {
+      kind: 'thumb-down',
+      openness: metrics.openness,
+      angle: metrics.angle,
+      confidence: 0.85,
+    }
+  }
+
+  if (metrics.folded) {
+    return {
+      kind: 'fist',
+      openness: metrics.openness,
+      angle: metrics.angle,
+      confidence: 0.8,
+    }
+  }
+
+  if (metrics.openPalm) {
+    return {
+      kind: 'open',
+      openness: metrics.openness,
+      angle: metrics.angle,
+      confidence: 0.8,
+    }
+  }
+
+  return {
+    kind: 'neutral',
+    openness: metrics.openness,
+    angle: metrics.angle,
+    confidence: 0.4,
+  }
 }

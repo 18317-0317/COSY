@@ -40,3 +40,4 @@
 .lock-control { position: absolute; z-index: 3; right: 50%; bottom: 17px; display: inline-flex; min-height: 43px; align-items: center; gap: 7px; padding: 0 15px; transform: translateX(50%); font-size: 12px; font-weight: 800; white-space: nowrap; }
 .lock-control--active { background: #d9b504; color: #242126; }
 @media (min-width: 720px) { .placement-page { max-width: 1050px; margin: 0 auto; } .placement-controls { right: 60px; left: 60px; bottom: 84px; } .placement-detail { bottom: 162px; } }
+

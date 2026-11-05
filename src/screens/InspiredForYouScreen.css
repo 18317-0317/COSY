@@ -1,0 +1,775 @@
+
+/* ========================================
+   INSPIRED FOR YOU — MAIN SCREEN
+   ======================================== */
+
+.inspired-screen {
+  --inspired-bg: #F8F7FC;
+  --inspired-text: #292633;
+  --inspired-muted: #777482;
+  --inspired-border: #E8E5EF;
+  --inspired-accent: #9B5CF2;
+  --inspired-gold: #D9B504;
+
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 32px 40px 48px;
+  overflow-x: clip;
+  background: var(--inspired-bg);
+  color: var(--inspired-text);
+  font-family: inherit;
+}
+
+.inspired-screen *,
+.inspired-screen *::before,
+.inspired-screen *::after {
+  box-sizing: border-box;
+}
+
+.inspired-screen button {
+  font: inherit;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.inspired-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 36px;
+}
+
+.inspired-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--inspired-text);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.inspired-back-button:hover {
+  color: var(--inspired-accent);
+}
+
+.inspired-back-button span:first-child {
+  font-size: 21px;
+}
+
+.inspired-eyebrow,
+.inspired-tip-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #8D44F2;
+}
+
+/* ========================================
+   INTRODUCTION
+   ======================================== */
+
+.inspired-intro {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.inspired-style-label {
+  margin: 0 0 10px;
+  color: var(--inspired-accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.inspired-intro h1 {
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+  text-wrap: balance;
+}
+
+.inspired-description {
+  max-width: 540px;
+  margin: 14px auto 0;
+  color: var(--inspired-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   FLIP HEADING ANIMATION
+   ======================================== */
+
+.inspired-intro .inspired-flip-heading {
+  display: grid;
+  perspective: 600px;
+}
+
+.inspired-flip-heading > span {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.inspired-flip-heading .inspired-flip-original {
+  color: var(--inspired-text);
+  animation: inspired-original-flip 3.4s ease-in-out infinite;
+}
+
+.inspired-flip-heading .inspired-flip-alternate {
+  color: var(--inspired-accent);
+  transform: rotateY(180deg);
+  animation: inspired-alternate-flip 3.4s ease-in-out infinite;
+}
+
+@keyframes inspired-original-flip {
+  0%,
+  40% {
+    transform: rotateY(0deg);
+  }
+
+  50%,
+  90% {
+    transform: rotateY(180deg);
+  }
+
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes inspired-alternate-flip {
+  0%,
+  40% {
+    transform: rotateY(180deg);
+  }
+
+  50%,
+  90% {
+    transform: rotateY(360deg);
+  }
+
+  100% {
+    transform: rotateY(540deg);
+  }
+}
+
+/* ========================================
+   HERO IMAGE SECTION
+   ======================================== */
+
+.inspired-hero-section {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 32px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #e9e5dc;
+}
+
+/* The slider itself has an explicit height. */
+.inspired-screen .inspired-before-after {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(240px, 42vw, 480px);
+  max-height: 480px;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #e9e5dc;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Both comparison images fill the slider's exact dimensions. */
+.inspired-screen .inspired-comparison-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.inspired-screen .inspired-comparison-after {
+  position: absolute;
+  inset: 0;
+}
+
+.inspired-screen .inspired-comparison-before-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.inspired-screen
+.inspired-comparison-before-layer
+.inspired-comparison-image {
+  position: absolute;
+  inset: 0;
+}
+
+/* Slider keyboard focus. */
+.inspired-screen .inspired-before-after:focus-visible {
+  outline: 3px solid var(--inspired-accent);
+  outline-offset: -3px;
+}
+
+/* Before and After labels. */
+.inspired-screen .inspired-comparison-label {
+  position: absolute;
+  top: 16px;
+  z-index: 2;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: rgb(41 38 51 / 72%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  pointer-events: none;
+}
+
+.inspired-screen .inspired-before-label {
+  left: 16px;
+}
+
+.inspired-screen .inspired-after-label {
+  right: 16px;
+}
+
+/* Slider handle and vertical divider. */
+.inspired-screen .inspired-comparison-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.inspired-screen .inspired-comparison-handle-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #fff;
+  box-shadow: 0 0 5px rgb(0 0 0 / 25%);
+}
+
+.inspired-screen .inspired-comparison-handle-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--inspired-accent);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+}
+
+.inspired-screen .inspired-before-after.is-dragging {
+  cursor: grabbing;
+}
+
+/* Fallback images must follow the same width constraints. */
+.inspired-screen .inspired-hero-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.inspired-screen .inspired-hero-section .image-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-height: 240px;
+  aspect-ratio: 16 / 9;
+  padding: 24px;
+  background: linear-gradient(135deg, #eee9df, #e1dfd5);
+  color: #777970;
+  font-size: 13px;
+  text-align: center;
+}
+
+.fallback-icon {
+  font-size: 36px;
+  line-height: 1;
+}
+
+/* ========================================
+   CONTENT WIDTHS
+   ======================================== */
+
+.inspired-palette-section,
+.inspired-furniture-section,
+.inspired-tip,
+.inspired-actions {
+  width: 100%;
+  max-width: 900px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* ========================================
+   COLOR PALETTE
+   ======================================== */
+
+.inspired-palette-section {
+  margin-top: 0;
+  margin-bottom: 40px;
+}
+
+.inspired-screen h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.inspired-palette-section h2 {
+  margin-bottom: 18px;
+}
+
+.inspired-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.inspired-color-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.inspired-color-swatch {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid rgb(0 0 0 / 7%);
+  border-radius: 50%;
+}
+
+.inspired-color-code {
+  color: var(--inspired-muted);
+  font-size: 12px;
+}
+
+/* ========================================
+   ACTION BUTTONS
+   ======================================== */
+
+.inspired-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 0;
+  margin-bottom: 40px;
+}
+
+.inspired-actions button {
+  min-height: 48px;
+  padding: 13px 22px;
+  border: 1px solid var(--inspired-accent);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.inspired-primary-button {
+  flex: 1 1 220px;
+  border-color: #9B5CF2;
+  background: #9B5CF2;
+  color: #FFFFFF;
+}
+
+.inspired-primary-button:hover:not(:disabled) {
+  border-color: #8542DE;
+  background: #8542DE;
+}
+
+.inspired-secondary-button {
+  flex: 1 1 220px;
+  border-color: #9B5CF2;
+  background: #9B5CF2;
+  color: #FFFFFF;
+}
+
+.inspired-secondary-button:hover:not(:disabled) {
+  border-color: #8542DE;
+  background: #8542DE;
+}
+
+.inspired-actions button:focus-visible,
+.inspired-back-button:focus-visible {
+  outline: 3px solid #a8b69a;
+  outline-offset: 3px;
+}
+
+.inspired-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ========================================
+   FURNITURE SECTION
+   ======================================== */
+
+.inspired-furniture-section {
+  margin-bottom: 30px;
+}
+
+.inspired-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.inspired-section-heading > span {
+  color: var(--inspired-muted);
+  font-size: 13px;
+}
+
+.inspired-furniture-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.inspired-furniture-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--inspired-border);
+}
+
+.inspired-furniture-row:first-child {
+  border-top: 1px solid var(--inspired-border);
+}
+
+.inspired-screen .inspired-furniture-thumbnail {
+  display: block;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  max-width: 76px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #e9e5dc;
+  object-fit: cover;
+}
+
+.inspired-screen .inspired-furniture-thumbnail.image-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  font-size: 10px;
+}
+
+.inspired-furniture-thumbnail.image-fallback .fallback-icon {
+  font-size: 22px;
+}
+
+.inspired-furniture-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.inspired-furniture-info h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.inspired-furniture-info p {
+  margin: 0;
+  color: var(--inspired-muted);
+  font-size: 13px;
+}
+
+/* ========================================
+   DESIGNER'S TIP
+   ======================================== */
+
+.inspired-tip {
+  margin-bottom: 30px;
+  padding: 22px 24px;
+  border: 1px solid #E5D8FA;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #F3EBFF, #F8F7FC);
+}
+
+.inspired-tip-label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.inspired-tip > p {
+  margin: 0;
+  color: #56584f;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   RESPONSIVE — LARGE DESKTOP
+   ======================================== */
+
+@media (min-width: 1200px) {
+  .inspired-screen {
+    padding-right: 64px;
+    padding-left: 64px;
+  }
+
+  .inspired-screen .inspired-before-after {
+    height: 480px;
+  }
+}
+
+/* ========================================
+   RESPONSIVE — TABLET
+   ======================================== */
+
+@media (max-width: 768px) {
+  .inspired-screen {
+    padding: 24px 20px 36px;
+  }
+
+  .inspired-header {
+    margin-bottom: 28px;
+  }
+
+  .inspired-hero-section {
+    max-width: 100%;
+    margin-bottom: 28px;
+  }
+
+  .inspired-screen .inspired-before-after {
+    height: clamp(240px, 58vw, 380px);
+    max-height: 380px;
+  }
+
+  .inspired-screen .inspired-comparison-label {
+    top: 12px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .inspired-screen .inspired-before-label {
+    left: 12px;
+  }
+
+  .inspired-screen .inspired-after-label {
+    right: 12px;
+  }
+
+  .inspired-palette {
+    gap: 14px;
+  }
+
+  .inspired-color-swatch {
+    width: 30px;
+    height: 30px;
+  }
+
+  .inspired-color-code {
+    font-size: 11px;
+  }
+
+  .inspired-screen .inspired-furniture-thumbnail {
+    flex-basis: 66px;
+    width: 66px;
+    height: 66px;
+    max-width: 66px;
+  }
+
+  .inspired-screen .inspired-hero-section .image-fallback {
+    min-height: 200px;
+  }
+}
+
+/* ========================================
+   RESPONSIVE — MOBILE
+   ======================================== */
+
+@media (max-width: 480px) {
+  .inspired-screen {
+    padding: 20px 16px 30px;
+  }
+
+  .inspired-header {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .inspired-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  .inspired-intro {
+    margin-bottom: 22px;
+  }
+
+  .inspired-intro h1 {
+    font-size: 29px;
+  }
+
+  .inspired-description {
+    font-size: 14px;
+  }
+
+  .inspired-hero-section {
+    width: 100%;
+    margin-bottom: 24px;
+    border-radius: 12px;
+  }
+
+  .inspired-screen .inspired-before-after {
+    height: clamp(200px, 68vw, 300px);
+    max-height: 300px;
+  }
+
+  .inspired-screen .inspired-comparison-label {
+    top: 10px;
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+
+  .inspired-screen .inspired-before-label {
+    left: 10px;
+  }
+
+  .inspired-screen .inspired-after-label {
+    right: 10px;
+  }
+
+  .inspired-screen .inspired-comparison-handle-button {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+  }
+
+  .inspired-palette {
+    gap: 12px;
+  }
+
+  .inspired-color-item {
+    gap: 6px;
+  }
+
+  .inspired-color-swatch {
+    width: 26px;
+    height: 26px;
+  }
+
+  .inspired-color-code {
+    font-size: 10px;
+  }
+
+  .inspired-screen h2 {
+    font-size: 17px;
+  }
+
+  .inspired-furniture-row {
+    gap: 12px;
+  }
+
+  .inspired-screen .inspired-furniture-thumbnail {
+    flex-basis: 66px;
+    width: 66px;
+    height: 66px;
+    max-width: 66px;
+  }
+
+  .inspired-tip {
+    margin-bottom: 30px;
+    padding: 18px;
+  }
+
+  .inspired-actions {
+    flex-direction: column;
+    margin-bottom: 32px;
+  }
+
+  .inspired-actions button {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .inspired-screen .inspired-hero-section .image-fallback {
+    min-height: 180px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .inspired-flip-heading .inspired-flip-original,
+  .inspired-flip-heading .inspired-flip-alternate,
+  .inspired-actions button {
+    animation: none;
+    transition: none;
+  }
+
+  .inspired-flip-heading .inspired-flip-alternate {
+    display: none;
+  }
+}

@@ -1,0 +1,241 @@
+.room-collection-screen {
+  padding-top: 24px;
+}
+
+.room-collection-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #51445e;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.room-collection-back:hover {
+  color: #8d44f2;
+}
+
+.room-collection-hero {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #e8e0ec;
+}
+
+.room-collection-hero>img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.room-collection-hero-overlay {
+  position: relative;
+  display: flex;
+  min-height: 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 25px 22px;
+  background: linear-gradient(0deg,
+      rgb(25 20 29 / 76%),
+      rgb(25 20 29 / 8%) 85%);
+  color: #fff;
+}
+
+.room-collection-hero-overlay .screen-eyebrow {
+  margin: 0 0 8px;
+  color: #f0e5ff;
+}
+
+.room-collection-hero-overlay h1 {
+  margin: 0;
+  font-size: clamp(30px, 6vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.room-collection-hero-overlay>p:last-child {
+  max-width: 290px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.room-collection-section {
+  margin-top: 32px;
+}
+
+.room-collection-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.room-collection-heading .screen-eyebrow {
+  margin: 0 0 7px;
+  color: #8d44f2;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.room-collection-heading h2 {
+  margin: 0;
+  color: #242126;
+  font-size: 23px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.room-collection-count {
+  flex-shrink: 0;
+  padding-bottom: 2px;
+  color: #817887;
+  font-size: 11px;
+}
+
+.room-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.room-category-card {
+  display: grid;
+  min-height: 105px;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr auto;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #ebe5f0;
+  border-radius: 17px;
+  background: #fff;
+  color: #302a36;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.room-category-card:hover {
+  transform: translateY(-2px);
+  border-color: #c7a6f5;
+  background: #fbf8ff;
+}
+
+.room-category-number {
+  grid-column: 1 / -1;
+  color: #9b5cf2;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.room-category-name {
+  align-self: end;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.room-category-arrow {
+  align-self: end;
+  color: #8d44f2;
+}
+
+.room-collection-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.room-collection-product {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #242126;
+  text-align: left;
+  cursor: pointer;
+}
+
+.room-collection-product img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 10px;
+  border-radius: 17px;
+  background: #f0edf4;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.room-collection-product:hover img {
+  transform: scale(1.02);
+}
+
+.room-collection-product>span:nth-child(2) {
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.room-product-subtitle {
+  margin-top: 5px;
+  color: #817887;
+  font-size: 10px;
+}
+
+.room-collection-empty {
+  display: grid;
+  gap: 7px;
+  padding: 22px 18px;
+  border-radius: 17px;
+  background: #f0edf4;
+  color: #6f6a75;
+  font-size: 12px;
+}
+
+.room-collection-empty p {
+  margin: 0;
+  color: #242126;
+  font-weight: 750;
+}
+
+@media (min-width: 700px) {
+  .room-collection-screen {
+    max-width: 900px;
+  }
+
+  .room-collection-hero,
+  .room-collection-hero-overlay {
+    min-height: 320px;
+  }
+
+  .room-category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .room-collection-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.room-collection-screen button:focus-visible {
+  outline: 3px solid #c9a7ff;
+  outline-offset: 3px;
+}

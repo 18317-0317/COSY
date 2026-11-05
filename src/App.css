@@ -1,3 +1,168 @@
-.app-shell { min-height: 100svh; padding-bottom: 108px; }
-.app-content { width: min(100%, 1120px); margin: 0 auto; }
-@media (min-width: 760px) { .app-shell { padding-bottom: 124px; } }
+
+/* ========================================
+   COSY FYP APP — GLOBAL THEME
+   ======================================== */
+
+:root {
+  color-scheme: light;
+
+  --app-background: #f8f6fb;
+  --surface-background: #ffffff;
+  --surface-secondary: #f1edf6;
+
+  --text-primary: #242126;
+  --heading-color: #29252f;
+  --text-secondary: #716b78;
+  --text-muted: #8b8590;
+
+  --border-color: #ded8e3;
+  --accent-color: #9b5cf2;
+  --accent-soft: #f1eaff;
+}
+
+/* ========================================
+   DARK MODE COLOURS
+   ======================================== */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --app-background: #17151d;
+  --surface-background: #211e29;
+  --surface-secondary: #2c2736;
+
+  --text-primary: #f5f1fa;
+  --heading-color: #f5f1fa;
+  --text-secondary: #c2bacd;
+  --text-muted: #b5a9c5;
+
+  --border-color: #40384b;
+  --accent-color: #b58aff;
+  --accent-soft: #342746;
+}
+
+/* ========================================
+   BASE PAGE STYLES
+   ======================================== */
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  background: var(--app-background);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  background: var(--app-background);
+  color: var(--text-primary);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.app-shell {
+  min-height: 100svh;
+  padding-bottom: 108px;
+  background: var(--app-background);
+  color: var(--text-primary);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.app-content {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+@media (min-width: 760px) {
+  .app-shell {
+    padding-bottom: 124px;
+  }
+}
+
+/* ========================================
+   DARK MODE — HEADINGS
+   ======================================== */
+
+:root[data-theme='dark'] .screen-page h1,
+:root[data-theme='dark'] .screen-page h2,
+:root[data-theme='dark'] .screen-page h3,
+:root[data-theme='dark'] .screen-intro h1,
+:root[data-theme='dark'] .settings-screen h1,
+:root[data-theme='dark'] .settings-screen h2 {
+  color: var(--heading-color);
+}
+
+/* Make common screen headings readable even if their
+   original CSS assigns a dark text colour. */
+
+:root[data-theme='dark'] .screen-page h1,
+:root[data-theme='dark'] .screen-page h2,
+:root[data-theme='dark'] .screen-page h3,
+:root[data-theme='dark'] .screen-page h4 {
+  text-shadow: none;
+}
+
+/* ========================================
+   DARK MODE — SUPPORTING TEXT
+   ======================================== */
+
+:root[data-theme='dark'] .screen-page p,
+:root[data-theme='dark'] .screen-page small {
+  color: var(--text-secondary);
+}
+
+/* Section eyebrow labels retain the purple accent. */
+
+:root[data-theme='dark'] .screen-eyebrow {
+  color: var(--accent-color);
+}
+
+/* Settings section labels */
+
+:root[data-theme='dark'] .settings-group h2 {
+  color: var(--text-muted);
+}
+
+/* ========================================
+   DARK MODE — PROJECT CARD TITLES
+   ======================================== */
+
+:root[data-theme='dark'] .project-card h2,
+:root[data-theme='dark'] .project-card h3,
+:root[data-theme='dark'] .project-card__title,
+:root[data-theme='dark'] .project-card__name {
+  color: var(--heading-color);
+}
+
+/* ========================================
+   GLOBAL CARD IMAGE SHADOW
+======================================== */
+
+.card-image-shadow {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    0 1px 2px -1px rgb(0 0 0 / 0.6),
+    0 2px 4px rgb(0 0 0 / 0.4);
+}
+
+/* ========================================
+   ACCESSIBILITY — REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

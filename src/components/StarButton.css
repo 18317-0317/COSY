@@ -1,0 +1,216 @@
+.star-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: visible;
+  padding: 12px 35px;
+  border: 2px solid #9b5cf2;
+  border-radius: 999px;
+
+  background: #9b5cf2;
+  color: #fff;
+
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+}
+
+.star-button-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Larger, brighter stars */
+.star {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 20px;
+  height: 20px;
+
+  color: #e1ccff;
+  opacity: 0;
+  pointer-events: none;
+
+  transform: translate(0, 0) scale(0.2) rotate(0deg);
+}
+
+.star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter:
+    drop-shadow(0 0 4px #fff)
+    drop-shadow(0 0 10px rgb(197 163 255 / 95%));
+}
+
+/* Starting positions and individual star sizes */
+.star-1 {
+  top: 20%;
+  left: 20%;
+  width: 30px;
+  height: 30px;
+}
+
+.star-2 {
+  top: 45%;
+  left: 45%;
+  width: 23px;
+  height: 23px;
+}
+
+.star-3 {
+  top: 40%;
+  left: 40%;
+  width: 15px;
+  height: 15px;
+}
+
+.star-4 {
+  top: 20%;
+  left: 40%;
+  width: 19px;
+  height: 19px;
+}
+
+.star-5 {
+  top: 25%;
+  left: 45%;
+  width: 26px;
+  height: 26px;
+}
+
+.star-6 {
+  top: 5%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+}
+
+/* Star burst activates after clicking or tapping */
+.star-button.is-animating {
+  box-shadow: 0 0 24px rgb(155 92 242 / 38%);
+}
+
+.star-button.is-animating .star {
+  animation: star-fly 1000ms cubic-bezier(0.05, 0.83, 0.43, 0.96) both;
+}
+
+.star-button.is-animating .star-1 {
+  --fly-x: -65px;
+  --fly-y: -55px;
+}
+
+.star-button.is-animating .star-2 {
+  --fly-x: -35px;
+  --fly-y: -65px;
+  animation-delay: 50ms;
+}
+
+.star-button.is-animating .star-3 {
+  --fly-x: -35px;
+  --fly-y: 45px;
+  animation-delay: 80ms;
+}
+
+.star-button.is-animating .star-4 {
+  --fly-x: 45px;
+  --fly-y: -50px;
+  animation-delay: 30ms;
+}
+
+.star-button.is-animating .star-5 {
+  --fly-x: 70px;
+  --fly-y: 15px;
+  animation-delay: 60ms;
+}
+
+.star-button.is-animating .star-6 {
+  --fly-x: 35px;
+  --fly-y: -70px;
+  animation-delay: 100ms;
+}
+
+/* Animation */
+@keyframes star-fly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(
+      calc(var(--fly-x) * 0.35),
+      calc(var(--fly-y) * 0.35)
+    ) scale(1.25) rotate(45deg);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translate(
+      calc(var(--fly-x) * 0.8),
+      calc(var(--fly-y) * 0.8)
+    ) scale(1.1) rotate(90deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--fly-x), var(--fly-y)) scale(0.65) rotate(150deg);
+  }
+}
+
+/* Keyboard accessibility */
+.star-button:focus-visible {
+  outline: 3px solid #c5a3ff;
+  outline-offset: 4px;
+}
+
+.star-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .star-button,
+  .star-button.is-animating {
+    transition: none;
+  }
+
+  .star-button.is-animating .star {
+    animation-duration: 250ms;
+  }
+}
+
+/* Preserve existing COSY button typography */
+.star-button.button--primary,
+.star-button.create-design-continue {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Preserve the original purple background during the animation */
+.star-button.button--primary.is-animating,
+.star-button.create-design-continue.is-animating {
+  background: #9b5cf2;
+  color: #fff;
+  border-color: #9b5cf2;
+}
