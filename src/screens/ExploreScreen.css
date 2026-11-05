@@ -1,20 +1,1040 @@
-.explore-screen { padding-top: 36px; }
-.search-field { display: flex; height: 51px; align-items: center; gap: 11px; padding: 0 17px; border: 1px solid #ddd7e4; border-radius: 999px; background: #fff; color: #6f6a75; }
-.search-field:focus-within { border-color: #9b5cf2; box-shadow: 0 0 0 3px rgba(155, 92, 242, .15); }
-.search-field input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: #242126; font-size: 12px; }
-.search-field input::placeholder { color: #99939f; }
-.screen-status { min-height: 18px; margin: 8px 1px 0; color: #6f6a75; font-size: 11px; line-height: 1.3; }
-.discover-section { margin-top: 25px; }
-.discover-section h2 { margin-bottom: 15px; color: #242126; font-size: 24px; line-height: 1; letter-spacing: -.045em; }
-.room-scroll { display: grid; grid-auto-columns: minmax(119px, 1fr); grid-auto-flow: column; gap: 10px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; }
-.room-tile { display: flex; height: 143px; align-items: flex-end; padding: 11px; border: 0; border-radius: 18px; background-position: center; background-size: cover; color: #fff; text-align: left; font-size: 12px; font-weight: 750; transition: transform 180ms ease, box-shadow 180ms ease; }
-.room-tile:hover { box-shadow: 0 8px 17px rgba(37, 30, 44, .17); transform: translateY(-2px); }
-.style-list { display: flex; flex-wrap: wrap; gap: 9px; }
-.style-list button { display: inline-flex; min-height: 34px; align-items: center; gap: 6px; padding: 0 12px; border: 0; border-radius: 999px; background: #f0edf4; color: #3a353e; font-size: 11px; transition: background-color 180ms ease, color 180ms ease; }
-.style-list button:hover { background: #e8dcff; color: #651335; }
-.popular-section { margin-top: 34px; }
-.popular-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-.popular-card { overflow: hidden; padding: 0; border: 0; border-radius: 18px; background: transparent; color: #242126; text-align: left; font-size: 12px; font-weight: 700; }
-.popular-card img { display: block; width: 100%; height: 142px; margin-bottom: 9px; border-radius: 18px; object-fit: cover; transition: transform 180ms ease; }
-.popular-card:hover img { transform: scale(1.025); }
-@media (min-width: 700px) { .explore-screen { max-width: 900px; } .room-scroll { grid-auto-flow: initial; grid-template-columns: repeat(3, 1fr); overflow: visible; } .room-tile { height: 190px; } .popular-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* ========================================
+   Explore Screen
+======================================== */
+
+:root {
+  --explore-card-radius: 18px;
+  --explore-dialog-radius: 24px;
+}
+
+.explore-screen {
+  width: 100%;
+  min-width: 0;
+  padding-top: 36px;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   Explore Heading Shimmer
+======================================== */
+
+.explore-screen .screen-intro h1,
+#explore-title {
+  display: inline-block;
+  padding-top: 0.08em;
+  padding-bottom: 0.12em;
+  line-height: 1.25;
+  overflow: visible;
+
+  background-image: linear-gradient(
+    110deg,
+    var(--heading-color, #242126) 0%,
+    var(--heading-color, #242126) 40%,
+    #b99af7 50%,
+    var(--heading-color, #242126) 60%,
+    var(--heading-color, #242126) 100%
+  );
+
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: explore-heading-shimmer 3s linear infinite;
+}
+
+@keyframes explore-heading-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -150% 0;
+  }
+}
+
+/* Dark mode */
+
+:root[data-theme='dark'] #explore-title {
+  background-image: linear-gradient(
+    110deg,
+    #f5f1fa 0%,
+    #f5f1fa 40%,
+    #c5a3ff 50%,
+    #f5f1fa 60%,
+    #f5f1fa 100%
+  );
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  #explore-title {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* ========================================
+   Search Field
+======================================== */
+
+.search-field {
+  display: flex;
+  height: 51px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 17px;
+  border: 1px solid #ddd7e4;
+  border-radius: 999px;
+  background: #fff;
+  color: #6f6a75;
+  box-sizing: border-box;
+}
+
+.search-field:focus-within {
+  border-color: #9b5cf2;
+  box-shadow: 0 0 0 3px rgba(155, 92, 242, 0.15);
+}
+
+.search-field input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #242126;
+  font-size: 12px;
+}
+
+.search-field input::placeholder {
+  color: #99939f;
+}
+
+.screen-status {
+  min-height: 18px;
+  margin: 8px 1px 0;
+  color: #6f6a75;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+/* ========================================
+   Discovery Sections
+======================================== */
+
+.discover-section {
+  min-width: 0;
+  margin-top: 25px;
+}
+
+.discover-section h2 {
+  margin: 0 0 15px;
+  color: #242126;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.popular-section {
+  margin-top: 34px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-heading h2 {
+  min-width: 0;
+}
+
+.text-button {
+  flex-shrink: 0;
+  padding: 6px 0 6px 8px;
+  border: 0;
+  background: transparent;
+  color: #8d44f2;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ========================================
+   Shop by Room — Focus Carousel
+======================================== */
+
+.room-section {
+  min-width: 0;
+}
+
+.room-focus-carousel {
+  /*
+   * Break out of the page's horizontal padding so the active card
+   * can be centered against the actual mobile viewport.
+   */
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  box-sizing: border-box;
+  touch-action: pan-y;
+}
+
+.room-focus-stage {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.room-focus-card {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+
+  display: flex;
+  width: clamp(190px, 58vw, 240px);
+  height: 150px;
+  min-width: 0;
+  align-items: flex-end;
+
+  padding: 12px;
+  border: 0;
+  border-radius: var(--explore-card-radius);
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  color: #fff;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 750;
+
+  /*
+   * Every card shares the same center point.
+   * Its offset determines its position relative to the active card.
+   */
+  transform:
+    translateX(calc(-50% + var(--room-offset) * 72%))
+    scale(var(--room-scale));
+
+  opacity: var(--room-opacity);
+  filter: blur(var(--room-blur));
+
+  transform-origin: center center;
+
+  transition:
+    transform 600ms ease-in-out,
+    opacity 600ms ease-in-out,
+    filter 600ms ease-in-out,
+    box-shadow 600ms ease-in-out;
+
+  box-shadow:
+    0 0 0 1px rgb(155 92 242 / 18%),
+    0 4px 12px rgb(105 70 150 / 12%);
+
+  cursor: pointer;
+  will-change: transform, opacity, filter;
+
+  /*
+   * Prevent the existing entrance animation from overriding
+   * the carousel's transform.
+   */
+  animation: none;
+}
+
+/* Ensure focus carousel cards always render as image cards */
+.room-focus-stage .room-focus-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background-color: var(--surface-secondary, #f1edf6);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  font-family: inherit;
+  line-height: 1.3;
+  text-align: left;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.room-focus-stage .room-focus-card.is-active {
+  opacity: 1;
+  filter: blur(0);
+}
+
+
+
+.room-focus-card > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 35%);
+}
+
+.room-focus-card.is-active {
+  box-shadow:
+    0 0 0 1px rgb(155 92 242 / 28%),
+    0 7px 18px rgb(105 70 150 / 18%);
+}
+
+.room-focus-card:focus-visible {
+  outline: 3px solid var(--accent-color, #9b5cf2);
+  outline-offset: -4px;
+}
+
+/* ========================================
+   Focus Carousel Controls
+======================================== */
+
+.room-focus-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  min-height: 38px;
+  padding: 0 12px 4px;
+}
+
+.room-focus-arrow {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+
+  padding: 0;
+  border: 1px solid var(--border-color, #ded8e3);
+  border-radius: 50%;
+
+  background: var(--surface-background, #fff);
+  color: var(--text-primary, #242126);
+
+  cursor: pointer;
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.room-focus-arrow:hover {
+  border-color: var(--accent-color, #9b5cf2);
+  transform: scale(1.06);
+}
+
+.room-focus-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.room-focus-dot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+
+  background: var(--border-color, #ded8e3);
+  cursor: pointer;
+
+  transition:
+    width 300ms ease-in-out,
+    flex-basis 300ms ease-in-out,
+    background-color 300ms ease-in-out;
+}
+
+.room-focus-dot.is-active {
+  width: 16px;
+  flex-basis: 16px;
+  background: var(--accent-color, #9b5cf2);
+}
+
+/* ========================================
+   Responsive Focus Carousel
+======================================== */
+
+@media (max-width: 380px) {
+  .room-focus-stage {
+    height: 178px;
+  }
+
+  .room-focus-card {
+    top: 10px;
+    width: min(58vw, 210px);
+    height: 140px;
+    padding: 10px;
+  }
+
+  .room-focus-controls {
+    gap: 12px;
+  }
+}
+
+@media (min-width: 381px) and (max-width: 699px) {
+  .room-focus-stage {
+    height: 190px;
+  }
+
+  .room-focus-card {
+    width: min(58vw, 230px);
+    height: 150px;
+  }
+}
+
+@media (min-width: 700px) {
+  .room-focus-carousel {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .room-focus-stage {
+    height: 230px;
+  }
+
+  .room-focus-card {
+    top: 12px;
+    width: 260px;
+    height: 190px;
+  }
+}
+
+/* ========================================
+   Reduced Motion
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .room-focus-card,
+  .room-focus-arrow,
+  .room-focus-dot {
+    transition: none;
+  }
+}
+
+/* ========================================
+   Explore by Style
+======================================== */
+
+.style-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.style-list button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #f0edf4;
+  color: #3a353e;
+  font-size: 11px;
+  transition: background-color 180ms ease, color 180ms ease;
+  cursor: pointer;
+}
+
+.style-list button:hover {
+  background: #e8dcff;
+  color: #651335;
+}
+
+.style-list button.is-selected {
+  background: #9b5cf2;
+  color: #fff;
+}
+
+/* ========================================
+   Standard Furniture Grid
+======================================== */
+
+.popular-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  min-width: 0;
+}
+
+.popular-card {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: #242126;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.popular-card img {
+  display: block;
+  width: 100%;
+  height: 142px;
+  margin-bottom: 9px;
+  border-radius: var(--explore-card-radius);
+  object-fit: cover;
+
+  box-shadow:
+    0 0 0 1px rgb(155 92 242 / 18%),
+    0 2px 5px rgb(105 70 150 / 8%);
+
+  transition: transform 180ms ease;
+}
+
+.popular-card > span {
+  display: block;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.popular-card:hover img {
+  transform: scale(1.015);
+}
+
+/* ========================================
+   Popular Furniture Carousel
+======================================== */
+
+.popular-carousel {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: flex-start;
+  gap: 14px;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding: 4px 8px 14px;
+
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 8px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.popular-carousel .popular-card {
+  flex: 0 0 clamp(140px, 42vw, 180px);
+  width: clamp(140px, 42vw, 180px);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: visible;
+  scroll-snap-align: start;
+}
+
+.popular-carousel .popular-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0 0 9px;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.popular-carousel .popular-card > span {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+
+.popular-carousel .popular-card:hover img {
+  transform: none;
+}
+
+/* ========================================
+   Furniture Categories Grid
+======================================== */
+
+.category-intro {
+  margin: 0 0 18px;
+  color: #6f6a75;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.category-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #242126;
+  text-align: left;
+  cursor: pointer;
+}
+
+.category-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  margin: 0 0 10px;
+  border-radius: 18px;
+  object-fit: cover;
+
+  box-shadow:
+    0 0 0 1px rgb(155 92 242 / 18%),
+    0 2px 5px rgb(105 70 150 / 8%);
+}
+
+.category-card-title {
+  display: block;
+  margin: 0 0 5px;
+  color: #242126;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.category-description {
+  display: block;
+  margin: 0;
+  color: #6f6a75;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  word-break: normal;
+  white-space: normal;
+}
+
+.category-card:hover img {
+  transform: scale(1.015);
+}
+
+.category-card:focus-visible {
+  outline: 3px solid #c9a7ff;
+  outline-offset: 4px;
+  border-radius: 18px;
+}
+
+/* ========================================
+   Active Filters
+======================================== */
+
+.explore-active-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: #6f6a75;
+  font-size: 11px;
+}
+
+.explore-active-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: #8d44f2;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ========================================
+   Empty Search State
+======================================== */
+
+.explore-empty-state {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 24px 18px;
+  border-radius: 18px;
+  background: #f0edf4;
+  color: #6f6a75;
+  font-size: 12px;
+}
+
+.explore-empty-state p {
+  margin: 0;
+  color: #242126;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.explore-empty-state button {
+  margin-top: 5px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #9b5cf2;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ========================================
+   Furniture Details Popup
+======================================== */
+
+.furniture-detail-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgb(28 22 35 / 55%);
+}
+
+.furniture-detail {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  background: #f8f7fc;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
+}
+
+.furniture-detail-close {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 95%);
+  color: #242126;
+  cursor: pointer;
+}
+
+.furniture-detail-image {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.furniture-detail-content {
+  padding: 24px;
+}
+
+.furniture-detail-content h2 {
+  margin: 0 0 22px;
+  color: #242126;
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+
+.furniture-detail-label {
+  margin: 18px 0 10px;
+  color: #6f6a75;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.furniture-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.furniture-detail-tags span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #eee7f8;
+  color: #51445e;
+  font-size: 11px;
+}
+
+.furniture-detail-done {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #9b5cf2;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.furniture-detail-done:hover {
+  background: #8542de;
+}
+.furniture-detail-ar {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 24px;
+  border: none;
+  border-radius: 999px;
+  background: #9b5cf2;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.furniture-detail-ar:hover {
+  background: #8542de;
+}
+
+.furniture-detail-ar:active {
+  transform: scale(0.98);
+}
+
+/* ========================================
+   Keyboard Focus
+======================================== */
+
+.explore-screen button:focus-visible {
+  outline: 3px solid #c9a7ff;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   Responsive Layout: Tablet and Desktop
+======================================== */
+
+@media (min-width: 700px) {
+  .explore-screen {
+    max-width: 900px;
+  }
+
+  .room-scroll {
+    grid-auto-flow: initial;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .room-tile {
+    height: 190px;
+  }
+
+  .popular-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .popular-carousel {
+    gap: 18px;
+  }
+
+  .popular-carousel .popular-card {
+    flex-basis: 190px;
+    width: 190px;
+  }
+}
+
+/* ========================================
+   Responsive Layout: Mobile
+======================================== */
+
+@media (max-width: 699px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+
+  .category-card img {
+    height: 135px;
+  }
+
+  .category-card-title {
+    font-size: 13px;
+  }
+
+  .category-description {
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   Very Narrow Phones
+======================================== */
+
+@media (max-width: 380px) {
+  .category-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .category-card img {
+    height: 190px;
+  }
+
+  .popular-carousel {
+    gap: 12px;
+    padding-right: 12px;
+    padding-left: 4px;
+  }
+
+  .popular-carousel .popular-card {
+    flex-basis: 140px;
+    width: 140px;
+  }
+}
+
+/* ========================================
+   Staggered Card Entrance Animation
+======================================== */
+
+@keyframes explore-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.explore-animated-card {
+  animation: explore-card-enter 700ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 180ms);
+}
+
+/* Respect users who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-animated-card {
+    animation: none;
+  }
+
+  #explore-title {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* ========================================
+   Dark Mode — Explore Text Visibility
+======================================== */
+
+:root[data-theme='dark'] .discover-section h2 {
+  color: #f5f1fa;
+}
+
+/* Product names in Popular Furniture */
+:root[data-theme='dark'] .popular-card,
+:root[data-theme='dark'] .popular-carousel .popular-card {
+  color: #f0eaf8;
+}
+
+/* Furniture Categories — card titles */
+:root[data-theme='dark'] .category-card-title {
+  color: #f5f1fa;
+}
+
+/* Furniture Categories — descriptions */
+:root[data-theme='dark'] .category-description,
+:root[data-theme='dark'] .category-intro {
+  color: #c2b8d0;
+}
+
+/* Furniture Details — popup background and text */
+:root[data-theme='dark'] .furniture-detail {
+  background: #211c29;
+  color: #f5f1fa;
+}
+
+:root[data-theme='dark'] .furniture-detail-content h2 {
+  color: #f5f1fa;
+}
+
+:root[data-theme='dark'] .furniture-detail-label {
+  color: #cfc2df;
+}
+
+/* Furniture Details — room and style tags */
+:root[data-theme='dark'] .furniture-detail-tags span {
+  background: #382b49;
+  color: #eee4fb;
+}
+
+/* Furniture Details — close button */
+:root[data-theme='dark'] .furniture-detail-close {
+  background: #382b49;
+  color: #f5f1fa;
+  border: 1px solid #554267;
+}
+
+/* Empty search state */
+:root[data-theme='dark'] .explore-empty-state {
+  background: #2b2435;
+  color: #cfc2df;
+}
+
+:root[data-theme='dark'] .explore-empty-state p {
+  color: #f5f1fa;
+}
