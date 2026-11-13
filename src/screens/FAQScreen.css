@@ -9,13 +9,14 @@
 
 .faq-topbar {
   display: grid;
-  grid-template-columns: 42px 1fr 42px;
+  grid-template-columns: 1fr 42px;
   align-items: center;
   min-height: 42px;
 }
 
-.faq-back {
+.faq-close {
   display: grid;
+  grid-column: 2;
   width: 42px;
   height: 42px;
   place-items: center;
@@ -27,7 +28,7 @@
   cursor: pointer;
 }
 
-.faq-back:hover {
+.faq-close:hover {
   background: #e9e1f5;
 }
 
@@ -108,7 +109,7 @@
 }
 
 .faq-question:focus-visible,
-.faq-back:focus-visible {
+.faq-close:focus-visible {
   outline: 2px solid #9b5cf2;
   outline-offset: 3px;
 }
@@ -167,4 +168,87 @@
   .faq-intro {
     margin-top: 30px;
   }
+}
+
+/* ========================================
+   FAQ — DARK MODE
+   ======================================== */
+
+:root[data-theme='dark'] .faq-screen {
+  color: #f3eff8;
+}
+
+:root[data-theme='dark'] .faq-close {
+  background: #302a3a;
+  color: #f3eff8;
+}
+
+:root[data-theme='dark'] .faq-close:hover {
+  background: #40354f;
+}
+
+/* Main heading */
+:root[data-theme='dark'] .faq-intro h1 {
+  color: #f5f0fa;
+}
+
+/* Introduction description */
+:root[data-theme='dark'] .faq-intro p {
+  color: #bcb4c8;
+}
+
+/* Question headings */
+:root[data-theme='dark'] .faq-question {
+  color: #eee8f5;
+}
+
+/* Hover and expanded question */
+:root[data-theme='dark'] .faq-question:hover,
+:root[data-theme='dark'] .faq-question[aria-expanded='true'] {
+  color: #b985ff;
+}
+
+/* Answers */
+:root[data-theme='dark'] .faq-answer {
+  color: #bcb4c8;
+}
+
+/* Dividers */
+:root[data-theme='dark'] .faq-list,
+:root[data-theme='dark'] .faq-item {
+  border-color: #403849;
+}
+
+/* Help section */
+:root[data-theme='dark'] .faq-help {
+  background: #302a3a;
+  color: #f3eff8;
+}
+
+:root[data-theme='dark'] .faq-help p {
+  color: #bcb4c8;
+}
+
+/* ========================================
+   FAQ — FORCE QUESTION TEXT VISIBILITY
+   ======================================== */
+
+:root[data-theme='dark'] .faq-screen .faq-item > .faq-question {
+  color: #eee8f5 !important;
+}
+
+/* Keep the question text and arrow visible */
+:root[data-theme='dark'] .faq-screen .faq-question span,
+:root[data-theme='dark'] .faq-screen .faq-question svg {
+  color: inherit !important;
+}
+
+/* Expanded question */
+:root[data-theme='dark'] .faq-screen .faq-item > .faq-question[aria-expanded='true'] {
+  color: #b985ff !important;
+}
+
+/* Hover effect */
+:root[data-theme='dark'] .faq-screen .faq-item > .faq-question:hover {
+  color: #b985ff !important;
 }

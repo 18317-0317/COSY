@@ -166,3 +166,117 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ========================================
+   EXPLORE CARD — FULL CARD CLICK
+   ======================================== */
+
+.feature-card--explore {
+  position: relative;
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.feature-card--explore:hover {
+  transform: translateY(-2px);
+}
+
+.feature-card--explore:active {
+  transform: scale(0.985);
+}
+
+.feature-card--explore:focus-visible {
+  outline: 3px solid #9b5cf2;
+  outline-offset: 3px;
+}
+
+
+
+/* ========================================
+   COSY — MAIN CONTENT ONLY
+   Focus Pull Transition
+   ======================================== */
+
+/* Main page content */
+.app-content {
+  view-transition-name: cosy-page;
+}
+
+/* Bottom navigation gets its own transition layer */
+.bottom-navigation {
+  view-transition-name: cosy-navigation;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Keep root snapshots stationary during navigation only */
+  :root:not(.theme-transitioning)::view-transition-group(root) {
+    animation: none;
+  }
+
+  :root:not(.theme-transitioning)::view-transition-old(root),
+  :root:not(.theme-transitioning)::view-transition-new(root) {
+    animation: none;
+  }
+
+  /* Focus Pull — main content only */
+  :root:not(.theme-transitioning)::view-transition-old(cosy-page) {
+    animation: cosy-focus-out 0.8s
+      cubic-bezier(0.33, 1, 0.68, 1) both;
+  }
+
+  :root:not(.theme-transitioning)::view-transition-new(cosy-page) {
+    animation: cosy-focus-in 0.8s
+      cubic-bezier(0.33, 1, 0.68, 1) both;
+  }
+
+  /* Navigation stays clear and stationary */
+  :root:not(.theme-transitioning)::view-transition-group(cosy-navigation) {
+    animation: none;
+  }
+
+  :root:not(.theme-transitioning)::view-transition-old(cosy-navigation),
+  :root:not(.theme-transitioning)::view-transition-new(cosy-navigation) {
+    animation: none;
+  }
+}
+
+/* Focus Pull — outgoing page */
+@keyframes cosy-focus-out {
+  from {
+    transform: scale(1);
+    filter: blur(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.169);
+    filter: blur(23px);
+    opacity: 0;
+  }
+}
+
+/* Focus Pull — incoming page */
+@keyframes cosy-focus-in {
+  from {
+    transform: scale(1.119);
+    filter: blur(23px);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+

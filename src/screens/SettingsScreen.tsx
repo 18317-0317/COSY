@@ -23,7 +23,7 @@ import {
 } from '../i18n/language'
 import './SettingsScreen.css'
 import { GestureTutorial } from '../components/GestureTutorial'
-
+import { playSound } from '../services/soundManager'
 type Theme = 'light' | 'dark'
 
 type CameraStatus = 'granted' | 'denied' | 'prompt' | 'unsupported'
@@ -292,7 +292,7 @@ export function SettingsScreen({
   ) {
     // Close the appearance dialog after choosing a theme.
     setAppearanceOpen(false)
-
+    playSound(nextTheme === 'light' ? 'toggle-on' : 'toggle-off')
     setMessage(
       nextTheme === 'light' ? s.lightSelected : s.darkSelected,
     )
@@ -330,6 +330,9 @@ export function SettingsScreen({
       return
     }
 
+    // Temporarily separate theme transitions from navigation transitions.
+    root.classList.add('theme-transitioning')
+
     // Animate the actual React theme change.
     const transition = transitionDocument.startViewTransition(() => {
       flushSync(() => {
@@ -337,14 +340,17 @@ export function SettingsScreen({
       })
     })
 
-    // Clean up the temporary coordinates after the animation.
+    // Clean up after the circular reveal finishes.
     void transition.finished.finally(() => {
+      root.classList.remove('theme-transitioning')
+
       root.style.removeProperty('--theme-transition-x')
       root.style.removeProperty('--theme-transition-y')
     })
   }
 
   function chooseLanguage(nextLanguage: Language) {
+    playSound('select')
     onChangeLanguage(nextLanguage)
     setLanguageOpen(false)
     setMessage(getTranslations(nextLanguage).settings.languageSaved)
@@ -358,6 +364,7 @@ export function SettingsScreen({
     const success = onClearLocalProjects()
 
     if (success) {
+      playSound('delete')
       setMessage(d.clearSuccess)
       setActiveDialog(null)
     } else {
@@ -392,6 +399,7 @@ export function SettingsScreen({
           detail={selectedLanguage}
           onClick={() => {
             setMessage('')
+            playSound('open')
             setLanguageOpen(true)
           }}
         />
@@ -402,6 +410,7 @@ export function SettingsScreen({
           detail={theme === 'light' ? s.light : s.dark}
           onClick={() => {
             setMessage('')
+            playSound('open')
             setAppearanceOpen(true)
           }}
         />
@@ -416,6 +425,7 @@ export function SettingsScreen({
           detail={cameraStatusLabel}
           onClick={() => {
             setMessage('')
+            playSound('open')
             setActiveDialog('camera')
             void checkCameraPermission()
           }}
@@ -427,6 +437,7 @@ export function SettingsScreen({
           detail={s.gestureControls}
           onClick={() => {
             setMessage('')
+            playSound('open')
             setGestureTutorialOpen(true)
           }}
         />
@@ -440,6 +451,7 @@ export function SettingsScreen({
           label={s.howToUse}
           onClick={() => {
             setMessage('')
+            playSound('open')
             setActiveDialog('howToUse')
           }}
         />
@@ -460,6 +472,7 @@ export function SettingsScreen({
           destructive
           onClick={() => {
             setMessage('')
+            playSound('open')
             setActiveDialog('clearProjects')
           }}
         />
@@ -476,6 +489,7 @@ export function SettingsScreen({
           label={s.projectInformation}
           onClick={() => {
             setMessage('')
+            playSound('open')
             setActiveDialog('projectInfo')
           }}
         />
@@ -501,7 +515,10 @@ export function SettingsScreen({
               className="appearance-close"
               type="button"
               aria-label="Close language settings"
-              onClick={() => setLanguageOpen(false)}
+              onClick={() => {
+                playSound('close')
+                setLanguageOpen(false)
+              }}
             >
               <X size={20} />
             </button>
@@ -561,7 +578,10 @@ export function SettingsScreen({
             <button
               className="appearance-done"
               type="button"
-              onClick={() => setLanguageOpen(false)}
+              onClick={() => {
+                playSound('close')
+                setLanguageOpen(false)
+              }}
             >
               {s.done}
             </button>
@@ -575,6 +595,7 @@ export function SettingsScreen({
           className="appearance-overlay"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
+              playSound('close')
               setAppearanceOpen(false)
             }
           }}
@@ -589,7 +610,10 @@ export function SettingsScreen({
               className="appearance-close"
               type="button"
               aria-label={s.closeAppearance}
-              onClick={() => setAppearanceOpen(false)}
+              onClick={() => {
+                playSound('close')
+                setAppearanceOpen(false)
+              }}
             >
               <X size={20} />
             </button>
@@ -649,7 +673,10 @@ export function SettingsScreen({
             <button
               className="appearance-done"
               type="button"
-              onClick={() => setAppearanceOpen(false)}
+              onClick={() => {
+                playSound('close')
+                setAppearanceOpen(false)
+              }}
             >
               {s.done}
             </button>
@@ -661,8 +688,9 @@ export function SettingsScreen({
       {activeDialog === 'camera' && (
         <div
           className="appearance-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeDialog()
+          onClick={() => {
+            playSound('close')
+            closeDialog()
           }}
         >
           <section
@@ -730,7 +758,10 @@ export function SettingsScreen({
         <div
           className="appearance-overlay"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeDialog()
+            if (event.target === event.currentTarget) {
+              playSound('close')
+              closeDialog()
+            }
           }}
         >
           <section
@@ -780,7 +811,10 @@ export function SettingsScreen({
         <div
           className="appearance-overlay"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeDialog()
+            if (event.target === event.currentTarget) {
+              playSound('close')
+              closeDialog()
+            }
           }}
         >
           <section
@@ -838,7 +872,10 @@ export function SettingsScreen({
         <div
           className="appearance-overlay"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closeDialog()
+            if (event.target === event.currentTarget) {
+              playSound('close')
+              closeDialog()
+            }
           }}
         >
           <section
@@ -881,7 +918,10 @@ export function SettingsScreen({
       {gestureTutorialOpen && (
         <GestureTutorial
           language={language}
-          onClose={() => setGestureTutorialOpen(false)}
+          onClose={() => {
+            playSound('close')
+            setGestureTutorialOpen(false)
+          }}
         />
       )}
     </section>

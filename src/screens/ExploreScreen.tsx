@@ -447,11 +447,14 @@ export function ExploreScreen({
               <X size={21} />
             </button>
 
+
             <img
-              className="furniture-detail-image"
+              className={`furniture-detail-image ${selectedFurniture.id === 'lamp' ? 'furniture-detail-image--lamp' : ''
+                }`}
               src={selectedFurniture.image}
               alt={selectedFurniture.name}
             />
+
 
             <div className="furniture-detail-content">
               <p className="screen-eyebrow">{t.furnitureDetails}</p>
@@ -476,17 +479,21 @@ export function ExploreScreen({
                 ))}
               </div>
 
-              <button
-                className="furniture-detail-ar"
-                type="button"
-                onClick={() => {
-                  onAddToARView(selectedFurniture.modelPath)
-                  setSelectedFurniture(null)
-                }}
-              >
-                <Camera size={19} />
-                Add to AR View
-              </button>
+
+              {selectedFurniture.modelPath && (
+                <button
+                  className="furniture-detail-ar"
+                  type="button"
+                  onClick={() => {
+                    onAddToARView(selectedFurniture.modelPath!)
+                    setSelectedFurniture(null)
+                  }}
+                >
+                  <Camera size={19} />
+                  Add to AR View
+                </button>
+              )}
+
               <button
                 className="furniture-detail-done"
                 type="button"

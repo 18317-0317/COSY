@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+
 import { ArrowRight, Armchair, Sparkle } from '@phosphor-icons/react'
 import { CosyLogo } from '../components/CosyLogo'
 import { StarButton } from '../components/StarButton'
 import { homeContent } from '../data/homeContent'
 import { getTranslations, type Language } from '../i18n/language'
 import './HomeScreen.css'
-
+import { playSound } from '../services/soundManager'
 type HomeScreenProps = {
   onNavigate: (screen: string) => void
   language: Language
@@ -14,7 +15,9 @@ type HomeScreenProps = {
 export function HomeScreen({ onNavigate, language }: HomeScreenProps) {
   const t = getTranslations(language).home
   const [isInspiredTransitioning, setIsInspiredTransitioning] = useState(false)
+  const [isExploreTransitioning, setIsExploreTransitioning] = useState(false)
 
+  const exploreTransitionTimer = useRef<number | null>(null)
   const inspiredTransitionTimer = useRef<number | null>(null)
 
   useEffect(() => {
@@ -22,13 +25,17 @@ export function HomeScreen({ onNavigate, language }: HomeScreenProps) {
       if (inspiredTransitionTimer.current !== null) {
         window.clearTimeout(inspiredTransitionTimer.current)
       }
+
+      if (exploreTransitionTimer.current !== null) {
+        window.clearTimeout(exploreTransitionTimer.current)
+      }
     }
   }, [])
 
   const handleInspiredClick = () => {
     // Prevent repeated clicks while the animation is playing.
     if (isInspiredTransitioning) return
-
+    playSound('open')
     // Respect the user's reduced-motion preference.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       onNavigate('inspired')
@@ -40,6 +47,21 @@ export function HomeScreen({ onNavigate, language }: HomeScreenProps) {
     inspiredTransitionTimer.current = window.setTimeout(() => {
       onNavigate('inspired')
     }, 950)
+  }
+
+  const handleExploreClick = () => {
+    if (isExploreTransitioning) return
+    playSound('open')
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      onNavigate('explore')
+      return
+    }
+
+    setIsExploreTransitioning(true)
+
+    exploreTransitionTimer.current = window.setTimeout(() => {
+      onNavigate('explore')
+    }, 550)
   }
   const fullTitle = `${t.title}\n${t.titleSecondLine}`
   const [displayedTitle, setDisplayedTitle] = useState('')
@@ -110,7 +132,10 @@ export function HomeScreen({ onNavigate, language }: HomeScreenProps) {
           <StarButton
             className="button button--primary"
             type="button"
-            onClick={() => onNavigate('create-design')}
+            onClick={() => {
+              playSound('open')
+              onNavigate('create-design')
+            }}
           >
             {t.createDesign}
             <ArrowRight size={20} weight="bold" aria-hidden="true" />
@@ -175,7 +200,12 @@ export function HomeScreen({ onNavigate, language }: HomeScreenProps) {
           </span>
         </button>
 
-        <article className="feature-card feature-card--explore">
+        <button
+          className={`feature-card feature-card--explore${isExploreTransitioning ? ' feature-card--explore-transitioning' : ''}`}
+          type="button"
+          onClick={handleExploreClick}
+          aria-label={t.exploreFurniture}
+        >
           <span className="feature-card__icon" aria-hidden="true">
             <Armchair size={24} weight="regular" />
           </span>
@@ -183,15 +213,10 @@ export function HomeScreen({ onNavigate, language }: HomeScreenProps) {
           <h2>{t.exploreFurniture}</h2>
           <p>{t.exploreFurnitureDescription}</p>
 
-          <button
-            className="round-button round-button--dark"
-            type="button"
-            aria-label={t.exploreFurniture}
-            onClick={() => onNavigate('explore')}
-          >
-            <ArrowRight size={18} weight="bold" aria-hidden="true" />
-          </button>
-        </article>
+          <span className="round-button round-button--dark" aria-hidden="true">
+            <ArrowRight size={18} weight="bold" />
+          </span>
+        </button>
       </section>
 
       <section className="continue-section" aria-labelledby="continue-title">
@@ -201,7 +226,10 @@ export function HomeScreen({ onNavigate, language }: HomeScreenProps) {
           <button
             className="text-button"
             type="button"
-            onClick={() => onNavigate('projects')}
+            onClick={() => {
+              playSound('open')
+              onNavigate('projects')
+            }}
           >
             {t.seeAll}
             <ArrowRight size={17} weight="bold" aria-hidden="true" />
@@ -248,7 +276,10 @@ export function HomeScreen({ onNavigate, language }: HomeScreenProps) {
                     className="small-round-button"
                     type="button"
                     aria-label={`${project.name} placeholder`}
-                    onClick={() => onNavigate('projects')}
+                    onClick={() => {
+                      playSound('open')
+                      onNavigate('projects')
+                    }}
                   >
                     <ArrowRight size={17} weight="bold" aria-hidden="true" />
                   </button>

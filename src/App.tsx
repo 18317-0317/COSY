@@ -18,7 +18,7 @@ import { SelectProjectScreen } from './screens/SelectProjectScreen'
 import { ProjectDetailsScreen } from './screens/ProjectDetailsScreen'
 import type { CatalogProduct } from './data/furnitureCatalog'
 import './App.css'
-
+import { playSound } from './services/soundManager'
 import {
   getInitialLanguage,
   getTranslations,
@@ -128,6 +128,39 @@ function App() {
   }, [language])
 
   const navigationItems = getNavigationItems(language)
+
+  // Handle page transitions triggered by the bottom navigation.
+
+  function handleNavigation(screen: string) {
+    // Avoid replaying the sound or transition on the current page.
+    if (screen === activeScreen) return
+
+    // Play a subtle selection sound.
+    playSound('select')
+
+    // Respect reduced-motion preferences.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActiveScreen(screen)
+      return
+    }
+
+    // Check whether the browser supports View Transitions.
+    const startViewTransition = (
+      document as Document & {
+        startViewTransition?: (callback: () => void) => unknown
+      }
+    ).startViewTransition
+
+    if (!startViewTransition) {
+      setActiveScreen(screen)
+      return
+    }
+
+    startViewTransition.call(document, () => {
+      setActiveScreen(screen)
+    })
+  }
+
 
   const [theme, setTheme] = useState<Theme>(loadTheme)
 
@@ -295,7 +328,11 @@ function App() {
     setSelectedCategory(category)
     setActiveScreen('furniture-category')
   }
-
+  function handleSelectGlobalCategory(category: string) {
+    setSelectedRoom('')
+    setSelectedCategory(category)
+    setActiveScreen('furniture-category')
+  }
   function handleSelectFurniture(
     name: string,
     returnScreen = 'furniture-category',
@@ -396,6 +433,7 @@ function App() {
         {activeScreen === 'explore' && (
           <ExploreScreen
             onSelectRoom={handleSelectRoom}
+            onSelectCategory={handleSelectGlobalCategory}
             onAddToARView={(modelPath) => {
               setPlacementModelPath(modelPath)
               setActiveScreen('placement')
@@ -419,7 +457,9 @@ function App() {
           <FurnitureCategoryScreen
             room={selectedRoom}
             category={selectedCategory}
-            onBack={() => setActiveScreen('room-collection')}
+            onBack={() =>
+              setActiveScreen(selectedRoom ? 'room-collection' : 'explore')
+            }
             onSelectFurniture={handleSelectFurniture}
           />
         )}
@@ -445,7 +485,10 @@ function App() {
 
         {activeScreen === 'settings' && (
           <SettingsScreen
-            onOpenFAQ={() => setActiveScreen('faq')}
+            onOpenFAQ={() => {
+              playSound('open')
+              setActiveScreen('faq')
+            }}
             theme={theme}
             onChangeTheme={setTheme}
             language={language}
@@ -456,7 +499,10 @@ function App() {
 
         {activeScreen === 'faq' && (
           <FaqScreen
-            onBack={() => setActiveScreen('settings')}
+            onBack={() => {
+              playSound('close')
+              setActiveScreen('settings')
+            }}
             language={language}
           />
         )}
@@ -513,7 +559,7 @@ function App() {
           <BottomNavigation
             activeItem={activeScreen}
             items={navigationItems}
-            onNavigate={setActiveScreen}
+            onNavigate={handleNavigation}
           />
         )}
     </div>

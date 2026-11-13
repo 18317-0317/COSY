@@ -773,3 +773,73 @@
     display: none;
   }
 }
+
+/* ========================================
+   INSPIRED FOR YOU — DARK MODE
+   ======================================== */
+
+:root[data-theme='dark'] .inspired-screen {
+  --inspired-bg: #19161f;
+  --inspired-text: #f3eff8;
+  --inspired-muted: #bcb4c8;
+  --inspired-border: #403849;
+  --inspired-accent: #b985ff;
+  --inspired-gold: #e5c85b;
+
+  background: var(--inspired-bg);
+  color: var(--inspired-text);
+}
+
+/* Main heading */
+:root[data-theme='dark'] .inspired-intro h1,
+:root[data-theme='dark'] .inspired-flip-original {
+  color: var(--inspired-text);
+}
+
+/* Section headings */
+:root[data-theme='dark'] .inspired-screen h2,
+:root[data-theme='dark'] .inspired-furniture-info h3 {
+  color: var(--inspired-text);
+}
+
+/* Description and secondary text */
+:root[data-theme='dark'] .inspired-description,
+:root[data-theme='dark'] .inspired-section-heading > span,
+:root[data-theme='dark'] .inspired-furniture-info p,
+:root[data-theme='dark'] .inspired-color-code {
+  color: var(--inspired-muted);
+}
+
+/* Back button */
+:root[data-theme='dark'] .inspired-back-button {
+  color: var(--inspired-text);
+}
+
+/* Eyebrow and style labels */
+:root[data-theme='dark'] .inspired-eyebrow,
+:root[data-theme='dark'] .inspired-style-label,
+:root[data-theme='dark'] .inspired-tip-label {
+  color: var(--inspired-accent);
+}
+
+/* Furniture list dividers */
+:root[data-theme='dark'] .inspired-furniture-row {
+  border-color: var(--inspired-border);
+}
+
+/* Designer's tip */
+:root[data-theme='dark'] .inspired-tip {
+  border-color: #514065;
+  background: linear-gradient(135deg, #30253e, #211c2a);
+}
+
+:root[data-theme='dark'] .inspired-tip > p {
+  color: #d2c9df;
+}
+
+/* Image fallback areas */
+:root[data-theme='dark'] .inspired-hero-section,
+:root[data-theme='dark'] .inspired-before-after,
+:root[data-theme='dark'] .inspired-furniture-thumbnail {
+  background: #302a35;
+}

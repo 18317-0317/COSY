@@ -545,6 +545,17 @@
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
+
+   mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 18px,
+    #000 calc(100% - 28px),
+    transparent
+  );
+
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
 }
 
 .popular-carousel .popular-card {
@@ -724,6 +735,7 @@
   cursor: pointer;
 }
 
+
 /* ========================================
    Furniture Details Popup
 ======================================== */
@@ -734,17 +746,19 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 20px;
-  overflow-y: auto;
+  padding: 16px;
+  overflow: hidden;
   background: rgb(28 22 35 / 55%);
 }
 
 .furniture-detail {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 440px;
-  max-height: 90vh;
-  overflow-y: auto;
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
   border-radius: 24px;
   background: #f8f7fc;
   box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
@@ -768,25 +782,33 @@
 
 .furniture-detail-image {
   display: block;
+  flex-shrink: 0;
   width: 100%;
-  max-height: 300px;
-  aspect-ratio: 4 / 3;
+  height: clamp(150px, 27vh, 220px);
   object-fit: cover;
 }
 
+.furniture-detail-image--lamp {
+  object-fit: contain;
+  padding: 12px 24px;
+  background: #f0eef4;
+}
+
+
 .furniture-detail-content {
-  padding: 24px;
+  padding: 18px 22px 22px;
+  overflow-y: auto;
 }
 
 .furniture-detail-content h2 {
-  margin: 0 0 22px;
+  margin: 0 0 14px;
   color: #242126;
-  font-size: 30px;
+  font-size: 28px;
   letter-spacing: -0.04em;
 }
 
 .furniture-detail-label {
-  margin: 18px 0 10px;
+  margin: 14px 0 8px;
   color: #6f6a75;
   font-size: 12px;
   font-weight: 700;
@@ -799,7 +821,7 @@
 }
 
 .furniture-detail-tags span {
-  padding: 8px 12px;
+  padding: 7px 11px;
   border-radius: 999px;
   background: #eee7f8;
   color: #51445e;
@@ -809,11 +831,11 @@
 .furniture-detail-done {
   display: flex;
   width: 100%;
-  min-height: 46px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: 24px;
+  margin-top: 16px;
   border: 0;
   border-radius: 999px;
   background: #9b5cf2;
@@ -826,14 +848,15 @@
 .furniture-detail-done:hover {
   background: #8542de;
 }
+
 .furniture-detail-ar {
   display: flex;
   width: 100%;
-  min-height: 48px;
+  min-height: 46px;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  margin-top: 24px;
+  margin-top: 14px;
   border: none;
   border-radius: 999px;
   background: #9b5cf2;
@@ -851,6 +874,7 @@
 .furniture-detail-ar:active {
   transform: scale(0.98);
 }
+
 
 /* ========================================
    Keyboard Focus

@@ -21,6 +21,13 @@ const tutorialContent = {
     close: 'Close gesture tutorial',
     gestures: [
       {
+        title: 'Pinch to Scale',
+        instruction: 'Pinch or spread your thumb and index finger to adjust the furniture size.',
+        image: '/images/gesture%20controls/pinch-scale.png',
+        gesture: 'Pinch or spread your thumb and index finger',
+      },
+
+      {
         title: 'Scale Larger',
         instruction: 'Move both hands apart to make the furniture larger.',
         image: '/images/gesture%20controls/scale-larger.png',
@@ -64,6 +71,13 @@ const tutorialContent = {
     close: '关闭手势教程',
     gestures: [
       {
+        title: '捏合缩放',
+        instruction: '捏合或张开拇指与食指，调整家具的大小。',
+        image: '/images/gesture%20controls/pinch-scale.png',
+        gesture: '捏合或张开拇指与食指',
+      },
+
+      {
         title: '放大家具',
         instruction: '将双手向两侧分开，让家具变大。',
         image: '/images/gesture%20controls/scale-larger.png',
@@ -106,6 +120,13 @@ const tutorialContent = {
     gotIt: 'Faham',
     close: 'Tutup tutorial isyarat',
     gestures: [
+      {
+        title: 'Zum dengan Cubitan',
+        instruction: 'Rapatkan atau renggangkan ibu jari dan jari telunjuk untuk melaraskan saiz perabot.',
+        image: '/images/gesture%20controls/pinch-scale.png',
+        gesture: 'Cubit atau renggangkan ibu jari dan jari telunjuk',
+      },
+
       {
         title: 'Besarkan Perabot',
         instruction: 'Jauhkan kedua-dua tangan untuk membesarkan perabot.',

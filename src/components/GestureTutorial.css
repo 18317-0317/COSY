@@ -572,3 +572,52 @@
   color: #b7adbf;
   opacity: 0.55;
 }
+
+
+/* ========================================
+   Gesture Tutorial — Viewport & Navigation Clearance
+   ======================================== */
+
+.gesture-tutorial-overlay {
+  align-items: flex-end;
+  padding: 0 12px calc(100px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.gesture-tutorial {
+  width: 100%;
+  max-width: 520px;
+  height: min(680px, calc(100dvh - 120px - env(safe-area-inset-bottom)));
+  max-height: calc(100dvh - 120px - env(safe-area-inset-bottom));
+  min-height: 0;
+  border-radius: 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Keep the illustration visible while allowing the popup to scroll. */
+.gesture-tutorial__visual {
+  flex: 1 0 160px;
+  min-height: 160px;
+}
+
+/* Short screens */
+@media (max-height: 700px) {
+  .gesture-tutorial {
+    height: calc(100dvh - 120px - env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 120px - env(safe-area-inset-bottom));
+  }
+
+  .gesture-tutorial__visual {
+    flex-basis: 130px;
+    min-height: 130px;
+  }
+}
+
+/* Very short screens */
+@media (max-height: 500px) {
+  .gesture-tutorial__visual {
+    flex-basis: 110px;
+    min-height: 110px;
+  }
+}

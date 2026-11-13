@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  ArrowLeft,
+  X,
   CaretRight,
   Info,
   Question,
@@ -32,11 +32,11 @@ export function FaqScreen({
       <header className="faq-topbar">
         <button
           type="button"
-          className="faq-back"
+          className="faq-close"
           onClick={onBack}
-          aria-label={t.back}
+          aria-label="Close"
         >
-          <ArrowLeft size={20} />
+          <X size={20} />
         </button>
 
         <h2>{t.topbar}</h2>

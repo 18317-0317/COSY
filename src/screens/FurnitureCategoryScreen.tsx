@@ -21,6 +21,45 @@ type FurnitureCategoryScreenProps = {
 }
 
 type SortOption = 'recommended' | 'price-low' | 'price-high' | 'name'
+const mainCategoryMap: Record<string, string[]> = {
+  Chairs: [
+    'Armchairs',
+    'Bedroom Chairs',
+    'Dining Chairs',
+    'Office Chairs',
+    'Bar Stools',
+  ],
+  Tables: [
+    'Coffee Tables',
+    'Dining Tables',
+    'Nightstands',
+    'Kitchen Islands',
+  ],
+  Sofas: ['Sofas'],
+  Lighting: ['Lighting', 'Desk Lamps'],
+  Beds: ['Beds'],
+  Storage: [
+    'Wardrobes',
+    'Dressers',
+    'Storage',
+    'Shelving',
+    'Kitchen Cabinets',
+    'TV Consoles',
+  ],
+  'Desks & Office': [
+    'Desks',
+    'Office Chairs',
+    'Bookcases',
+  ],
+  'Home Decor': [
+    'Accessories',
+    'Sideboards',
+    'Display Cabinets',
+    'Bar Carts',
+  ],
+  'Rugs & Carpets': ['Rugs & Carpets'],
+}
+
 
 export function FurnitureCategoryScreen({
   room,
@@ -34,10 +73,13 @@ export function FurnitureCategoryScreen({
   const [filtersOpen, setFiltersOpen] = useState(false)
 
   const availableStyles = useMemo(() => {
+    const categories = mainCategoryMap[category] ?? [category]
+
     const styles = furnitureCatalog
       .filter(
         (item) =>
-          item.rooms.includes(room) && item.category === category,
+          (!room || item.rooms.includes(room)) &&
+          categories.includes(item.category),
       )
       .flatMap((item) => item.styles)
 
@@ -46,10 +88,12 @@ export function FurnitureCategoryScreen({
 
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase()
+    const categories = mainCategoryMap[category] ?? [category]
 
     const results = furnitureCatalog.filter((item) => {
-      const matchesRoom = item.rooms.includes(room)
-      const matchesCategory = item.category === category
+      const matchesRoom = !room || item.rooms.includes(room)
+      const matchesCategory = categories.includes(item.category)
+
       const matchesSearch =
         query === '' ||
         item.name.toLowerCase().includes(query) ||
@@ -57,6 +101,7 @@ export function FurnitureCategoryScreen({
         item.styles.some((style) =>
           style.toLowerCase().includes(query),
         )
+
       const matchesStyle =
         selectedStyle === 'All styles' ||
         item.styles.includes(selectedStyle)
@@ -101,11 +146,13 @@ export function FurnitureCategoryScreen({
         onClick={onBack}
       >
         <ArrowLeft size={19} aria-hidden="true" />
-        <span>Back to Explore</span>
+        <span>Back to {room ? `${room} collection` : 'Explore'}</span>
       </button>
 
       <header className="furniture-category-intro">
-        <p className="screen-eyebrow">{room} collection</p>
+        <p className="screen-eyebrow">
+          {room ? `${room} collection` : 'All furniture'}
+        </p>
         <h1>{category}</h1>
         <p>
           Explore furniture selected for your space and style.

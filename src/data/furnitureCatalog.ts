@@ -438,4 +438,40 @@ export const furnitureCatalog: CatalogProduct[] = [
     material: 'Wood',
     colors: ['Natural oak', 'Black'],
   },
+  {
+    id: 'loveseat-001',
+    name: 'Two-Seater Loveseat',
+    category: 'Sofas',
+    rooms: ['Living Room'],
+    styles: ['Modern', 'Scandinavian', 'Minimalist'],
+    image:
+      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=85',
+    price: 899,
+    material: 'Fabric and wood',
+    colors: ['Beige', 'Grey'],
+  },
+  {
+    id: 'area-rug-001',
+    name: 'Rectangular Area Rug',
+    category: 'Rugs & Carpets',
+    rooms: ['Living Room', 'Bedroom'],
+    styles: ['Modern', 'Minimalist', 'Scandinavian'],
+    image:
+      'https://images.unsplash.com/photo-1600166898405-da9535204843?auto=format&fit=crop&w=800&q=85',
+    price: 199,
+    material: 'Polypropylene',
+    colors: ['Beige', 'Cream'],
+  },
+  {
+    id: 'round-rug-001',
+    name: 'Round Jute Rug',
+    category: 'Rugs & Carpets',
+    rooms: ['Living Room', 'Bedroom'],
+    styles: ['Japandi', 'Bohemian', 'Scandinavian'],
+    image:
+      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85',
+    price: 159,
+    material: 'Natural jute',
+    colors: ['Natural', 'Tan'],
+  },
 ]

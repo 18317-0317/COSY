@@ -72,6 +72,26 @@ const INITIAL_TRANSFORM: Transform = {
 }
 
 const ROTATION_DEAD_ZONE = 0.008
+// MediaPipe hand skeleton connections (21 landmarks)
+const HAND_CONNECTIONS: [number, number][] = [
+  // Thumb
+  [0, 1], [1, 2], [2, 3], [3, 4],
+
+  // Index finger
+  [0, 5], [5, 6], [6, 7], [7, 8],
+
+  // Middle finger
+  [5, 9], [9, 10], [10, 11], [11, 12],
+
+  // Ring finger
+  [9, 13], [13, 14], [14, 15], [15, 16],
+
+  // Little finger
+  [13, 17], [17, 18], [18, 19], [19, 20],
+
+  // Palm
+  [0, 17],
+]
 const ROTATION_SENSITIVITY = 2.4
 const ROTATION_MAX_FRAME_STEP = 0.22
 
@@ -257,6 +277,10 @@ export function PlacementScreen({
   const previousAngleRef = useRef<number | null>(null)
   const previousHandDistanceRef = useRef<number | null>(null)
 
+  // One-hand pinch scaling
+  const pinchActiveRef = useRef(false)
+  const previousPinchDistanceRef = useRef<number | null>(null)
+
   const heldGestureRef = useRef<HeldGesture>({
     kind: 'neutral',
     started: 0,
@@ -271,6 +295,13 @@ export function PlacementScreen({
     useState<ObjectState>('adjusting')
   const [transform, setTransform] =
     useState<Transform>({ ...INITIAL_TRANSFORM })
+  const scalePercentage = Math.round(
+    ((transform.scale - 0.45) / (1.85 - 0.45)) * 100,
+  )
+  const rotationDegrees =
+    ((Math.round(
+      ((transform.rotation * 180) / Math.PI) % 360,
+    ) + 360) % 360)
   const [tracking, setTracking] = useState<TrackingState>('off')
   const [action, setAction] = useState('Touch controls ready')
   const [detail, setDetail] = useState(
@@ -357,20 +388,111 @@ export function PlacementScreen({
     if (canvas.height !== height) canvas.height = height
 
     context.clearRect(0, 0, width, height)
-    context.fillStyle = '#D9B504'
 
     for (const hand of hands) {
-      for (const point of hand.landmarks) {
+      const points = hand.landmarks
+
+      const getPoint = (index: number) => ({
+        x: points[index].x * width,
+        y: points[index].y * height,
+      })
+
+      // 1. Draw connected hand skeleton
+      context.lineWidth = 3
+      context.lineCap = 'round'
+      context.lineJoin = 'round'
+      context.strokeStyle = '#65E69A'
+      context.shadowColor = 'rgba(101, 230, 154, 0.45)'
+      context.shadowBlur = 5
+
+      for (const [start, end] of HAND_CONNECTIONS) {
+        const a = getPoint(start)
+        const b = getPoint(end)
+
+        context.beginPath()
+        context.moveTo(a.x, a.y)
+        context.lineTo(b.x, b.y)
+        context.stroke()
+      }
+
+      context.shadowBlur = 0
+
+      // 2. Draw joint markers with distinct fingertip colours
+      for (let i = 0; i < points.length; i++) {
+        const point = getPoint(i)
+
+        const isThumbTip = i === 4
+        const isIndexTip = i === 8
+        const isOtherTip = [12, 16, 20].includes(i)
+
         context.beginPath()
         context.arc(
-          point.x * width,
-          point.y * height,
-          3.2,
+          point.x,
+          point.y,
+          isThumbTip || isIndexTip ? 7 : isOtherTip ? 4 : 3.5,
           0,
           Math.PI * 2,
         )
+
+        if (isThumbTip) {
+          context.fillStyle = '#FFD54F'
+        } else if (isIndexTip) {
+          context.fillStyle = '#42C8FF'
+        } else if (isOtherTip) {
+          context.fillStyle = 'rgba(255,255,255,0.45)'
+        } else {
+          context.fillStyle = '#FFFFFF'
+        }
+
         context.fill()
+
+        context.lineWidth = 1.5
+        context.strokeStyle = '#299D63'
+        context.stroke()
       }
+      // 3. Highlight thumb-to-index pinch distance
+      const thumb = getPoint(4)
+      const index = getPoint(8)
+
+      context.beginPath()
+      context.moveTo(thumb.x, thumb.y)
+      context.lineTo(index.x, index.y)
+
+      context.strokeStyle = '#42C8FF'
+      context.lineWidth = 3
+      context.setLineDash([5, 4])
+      context.stroke()
+      context.setLineDash([])
+
+      // 3. Draw palm tracking ring
+      const wrist = getPoint(0)
+      const middleBase = getPoint(9)
+
+      const palmCenter = {
+        x: (wrist.x + middleBase.x) / 2,
+        y: (wrist.y + middleBase.y) / 2,
+      }
+
+      const palmRadius =
+        Math.hypot(
+          middleBase.x - wrist.x,
+          middleBase.y - wrist.y,
+        ) * 0.75
+
+      context.beginPath()
+      context.arc(
+        palmCenter.x,
+        palmCenter.y,
+        palmRadius,
+        0,
+        Math.PI * 2,
+      )
+
+      context.strokeStyle = 'rgba(101, 230, 154, 0.75)'
+      context.lineWidth = 2
+      context.setLineDash([6, 5])
+      context.stroke()
+      context.setLineDash([])
     }
   }, [])
 
@@ -418,6 +540,8 @@ export function PlacementScreen({
 
             previousAngleRef.current = null
             previousHandDistanceRef.current = null
+            pinchActiveRef.current = false
+            previousPinchDistanceRef.current = null
 
             heldGestureRef.current = {
               kind: 'neutral',
@@ -433,6 +557,8 @@ export function PlacementScreen({
             // Two-hand mode has priority over all single-hand gestures.
             if (hands.length >= 2) {
               previousAngleRef.current = null
+              pinchActiveRef.current = false
+              previousPinchDistanceRef.current = null
 
               heldGestureRef.current = {
                 kind: 'neutral',
@@ -546,54 +672,111 @@ export function PlacementScreen({
                   triggered: false,
                 }
 
-                if (signal.kind === 'open' && !lockedNow) {
-                  const previousAngle = previousAngleRef.current
-                  const currentAngle = signal.angle
+                const points = hands[0].landmarks
 
-                  if (previousAngle !== null) {
-                    const rawDifference = Math.atan2(
-                      Math.sin(currentAngle - previousAngle),
-                      Math.cos(currentAngle - previousAngle),
-                    )
+                // Calculate thumb-to-index distance relative to palm size.
+                const palmSize = Math.max(
+                  Math.hypot(
+                    points[0].x - points[9].x,
+                    points[0].y - points[9].y,
+                  ),
+                  0.001,
+                )
 
-                    if (
-                      Math.abs(rawDifference) > ROTATION_DEAD_ZONE
-                    ) {
-                      const stableDifference = clamp(
-                        rawDifference,
-                        -ROTATION_MAX_FRAME_STEP,
-                        ROTATION_MAX_FRAME_STEP,
-                      )
+                const pinchDistance =
+                  Math.hypot(
+                    points[4].x - points[8].x,
+                    points[4].y - points[8].y,
+                  ) / palmSize
 
-                      // Accumulate rotation without clamping to one turn.
-                      updateTransform({
-                        rotation:
-                          transformRef.current.rotation +
-                          stableDifference * ROTATION_SENSITIVITY,
-                      })
+                // Start pinch below 0.55.
+                // Allow some movement while the pinch remains active.
+                const isPinching = pinchActiveRef.current
+                  ? pinchDistance < 0.95
+                  : pinchDistance < 0.55
 
-                      setAction(
-                        'Rotating furniture · keep turning your wrist',
-                      )
-                    }
-                  } else {
-                    setAction('Open hand detected · rotate your wrist')
-                  }
-
-                  previousAngleRef.current = currentAngle
-                } else {
+                if (isPinching) {
                   previousAngleRef.current = null
 
-                  if (lockedNow) {
-                    setAction(
-                      'Position locked · thumbs down to unlock',
-                    )
-                  } else if (signal.kind === 'neutral') {
-                    setAction(
-                      'Hand detected · use touch controls or a clear gesture',
-                    )
+                  if (!pinchActiveRef.current) {
+                    pinchActiveRef.current = true
+                    previousPinchDistanceRef.current = pinchDistance
+
+                    setAction('Pinch detected · move fingers to scale')
                   } else {
-                    setAction('Hand detected')
+                    const previousPinch =
+                      previousPinchDistanceRef.current
+
+                    if (previousPinch !== null && !lockedNow) {
+                      const difference = pinchDistance - previousPinch
+
+                      if (Math.abs(difference) > 0.015) {
+                        const nextScale = clamp(
+                          transformRef.current.scale + difference * 1.2,
+                          0.45,
+                          1.85,
+                        )
+
+                        updateTransform({ scale: nextScale })
+
+                        setAction(
+                          difference > 0
+                            ? 'Pinch scaling · furniture larger'
+                            : 'Pinch scaling · furniture smaller',
+                        )
+                      }
+                    } else if (lockedNow) {
+                      setAction('Position locked')
+                    }
+
+                    previousPinchDistanceRef.current = pinchDistance
+                  }
+                } else {
+                  pinchActiveRef.current = false
+                  previousPinchDistanceRef.current = null
+
+                  if (signal.kind === 'open' && !lockedNow) {
+                    const previousAngle = previousAngleRef.current
+                    const currentAngle = signal.angle
+
+                    if (previousAngle !== null) {
+                      const rawDifference = Math.atan2(
+                        Math.sin(currentAngle - previousAngle),
+                        Math.cos(currentAngle - previousAngle),
+                      )
+
+                      if (Math.abs(rawDifference) > ROTATION_DEAD_ZONE) {
+                        const stableDifference = clamp(
+                          rawDifference,
+                          -ROTATION_MAX_FRAME_STEP,
+                          ROTATION_MAX_FRAME_STEP,
+                        )
+
+                        updateTransform({
+                          rotation:
+                            transformRef.current.rotation +
+                            stableDifference * ROTATION_SENSITIVITY,
+                        })
+
+                        setAction('Rotating furniture · keep turning your wrist')
+                      }
+                    } else {
+                      setAction('Open hand detected · rotate your wrist')
+                    }
+
+                    previousAngleRef.current = currentAngle
+                  } else {
+                    previousAngleRef.current = null
+
+                    if (lockedNow) {
+                      setAction('Position locked · thumbs down to unlock')
+                    } else if (signal.kind === 'neutral') {
+                      setAction(
+                        'Hand detected · use pinch, open palm or touch controls',
+                      )
+                    } else {
+                      setAction('Hand detected')
+                    }
                   }
                 }
               }
@@ -900,7 +1083,40 @@ export function PlacementScreen({
           </strong>
         </div>
       </div>
+      <div className="scale-indicator">
+        <div className="scale-indicator__header">
+          <span>OBJECT SCALE</span>
+          <strong>{scalePercentage}%</strong>
+        </div>
+        <div className="rotation-indicator">
+          <div className="rotation-indicator__icon">
+            <ArrowsClockwise size={20} />
+          </div>
 
+          <div className="rotation-indicator__content">
+            <span>OBJECT ROTATION</span>
+            <strong>{rotationDegrees}°</strong>
+          </div>
+        </div>
+        <div
+          className="scale-indicator__track"
+          role="progressbar"
+          aria-label="Furniture scale"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={scalePercentage}
+        >
+          <div
+            className="scale-indicator__fill"
+            style={{ width: `${scalePercentage}%` }}
+          />
+        </div>
+
+        <div className="scale-indicator__labels">
+          <span>MIN</span>
+          <span>MAX</span>
+        </div>
+      </div>
       <p className="placement-detail">{detail}</p>
 
       <div

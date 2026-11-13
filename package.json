@@ -20,7 +20,8 @@
     "morphicons": "^2.0.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "three": "^0.186.1"
+    "three": "^0.186.1",
+    "uisfx": "^0.4.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
