@@ -9,7 +9,7 @@ import {
   getTranslations,
   type Language,
 } from '../i18n/language'
-import './FaqScreen.css'
+import "./FAQScreen.css";
 
 type FaqScreenProps = {
   onBack: () => void
