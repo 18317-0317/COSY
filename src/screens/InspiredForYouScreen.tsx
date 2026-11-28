@@ -1,6 +1,7 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import { recommendations } from '../data/recommendations'
+import { playSound } from '../services/soundManager'
 import './InspiredForYouScreen.css'
 
 type InspiredForYouScreenProps = {
@@ -349,7 +350,7 @@ export default function InspiredForYouScreen({
     const variations = currentStyle.variations
 
     if (variations.length <= 1) return
-
+    playSound('select')
     const otherVariations = variations
       .map((_, index) => index)
       .filter((index) => index !== variationIndex)
@@ -364,6 +365,8 @@ export default function InspiredForYouScreen({
   }
 
   function tryAnotherRecommendation() {
+    playSound('select')
+
     setStyleIndex(
       (previousIndex) => (previousIndex + 1) % recommendations.length,
     )
@@ -378,7 +381,10 @@ export default function InspiredForYouScreen({
         <button
           type="button"
           className="inspired-back-button"
-          onClick={onBack}
+          onClick={() => {
+            playSound('close')
+            onBack()
+          }}
         >
           <span aria-hidden="true">←</span>
           <span>Back</span>

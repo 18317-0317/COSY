@@ -17,7 +17,7 @@
 .home-header {
   display: flex;
   align-items: center;
-  height: 34px;
+  height: 42px;
   margin-bottom: 19px;
 }
 
@@ -28,15 +28,11 @@
 }
 
 .cosy-logo__mark {
-  display: grid;
-  width: 31px;
-  height: 31px;
-  place-items: center;
-  border-radius: 50%;
-  background: #9b5cf2;
-  color: #fff;
-  font-size: 17px;
-  font-weight: 700;
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .cosy-logo__wordmark,
@@ -49,6 +45,9 @@
 
 .cosy-logo__wordmark {
   color: var(--heading-color, #242126);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
 }
 
 .home-hero {

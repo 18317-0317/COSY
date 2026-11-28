@@ -7,6 +7,7 @@ import {
   Sparkle,
 } from '@phosphor-icons/react'
 import type { CreatedProject } from '../App'
+import { playSound } from '../services/soundManager'
 import { StarButton } from '../components/StarButton'
 import './CreateDesignScreen.css'
 
@@ -126,6 +127,10 @@ export function CreateDesignScreen({
   }, [projectToEdit])
 
   function selectRoom(room: string) {
+    if (roomType !== room) {
+      playSound('select')
+    }
+
     setRoomType(room)
 
     if (!isEditing || roomName === `My ${roomType}`) {
@@ -136,19 +141,23 @@ export function CreateDesignScreen({
   function toggleStyle(styleId: string) {
     setSelectedStyles((current) => {
       if (current.includes(styleId)) {
+        playSound('select')
         return current.filter((id) => id !== styleId)
       }
 
       if (current.length >= 2) {
+        playSound('blocked')
         return current
       }
 
+      playSound('select')
       return [...current, styleId]
     })
   }
 
   function continueToNextStep() {
     if (step === 1) {
+      playSound('open')
       setStep(2)
       return
     }
@@ -170,18 +179,22 @@ export function CreateDesignScreen({
         roomWidth > 100 ||
         ceilingHeight > 20
       ) {
+        playSound('error')
+
         window.alert(
           'Please enter a project name and valid room measurements.',
         )
         return
       }
 
+      playSound('open')
       setStep(3)
     }
   }
 
   function saveProject() {
     if (selectedStyles.length === 0) {
+      playSound('error')
       window.alert('Please choose at least one design style.')
       return
     }
@@ -197,13 +210,17 @@ export function CreateDesignScreen({
 
     if (isEditing && projectToEdit && onUpdateProject) {
       onUpdateProject(projectToEdit, changes)
+      playSound('success')
       return
     }
 
     onCreateProject(changes)
+    playSound('success')
   }
 
   function handleBack() {
+    playSound('close')
+
     if (step > 1) {
       setStep((current) => current - 1)
       return
@@ -360,6 +377,7 @@ export function CreateDesignScreen({
             className="create-default-room"
             type="button"
             onClick={() => {
+              playSound('select')
               setLength('4.0')
               setWidth('3.5')
               setHeight('2.8')
