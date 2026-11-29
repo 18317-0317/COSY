@@ -1,0 +1,314 @@
+
+/* ========================================
+   PHOTO STACK SHUFFLE
+======================================== */
+
+.photo-stack-section {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px 24px;
+  margin-top: 0;
+  box-sizing: border-box;
+
+  /* Prevent the stack from expanding the page horizontally */
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.photo-stack-stage {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 280px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.photo-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  isolation: isolate;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+/* ========================================
+   POLAROID CARDS
+======================================== */
+
+.photo-stack-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  width: min(68%, 220px);
+  aspect-ratio: 0.76 / 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  padding: 9px 9px 0;
+  box-sizing: border-box;
+
+  border: 1px solid rgb(80 65 95 / 12%);
+  border-radius: 4px;
+
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #242126);
+
+  box-shadow:
+    0 5px 12px rgb(35 25 50 / 13%),
+    0 14px 26px rgb(35 25 50 / 10%);
+
+  transform-origin: center center;
+
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  overflow: hidden;
+}
+
+.photo-stack-card img {
+  display: block;
+  width: 100%;
+  height: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+
+  object-fit: contain;
+  object-position: center;
+
+  background: var(--surface-secondary, #f0eef4);
+  border-radius: 1px;
+
+  pointer-events: none;
+}
+
+.photo-stack-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 40px;
+  width: 100%;
+  padding: 4px 5px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  color: var(--text-primary, #242126);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  pointer-events: none;
+}
+
+.photo-stack-card.is-top:focus-visible {
+  outline: 3px solid var(--primary, #9b5cf2);
+  outline-offset: 5px;
+}
+
+/* ========================================
+   LEFT / RIGHT NAVIGATION
+======================================== */
+
+.photo-stack-navigation {
+  width: min(100%, 250px);
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+
+  position: relative;
+  z-index: 20;
+}
+
+.photo-stack-arrow {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border, #e6e0ed);
+  border-radius: 50%;
+
+  background: var(--surface, #ffffff);
+  color: var(--primary, #9b5cf2);
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo-stack-arrow:active:not(:disabled) {
+  transform: scale(0.92);
+  background: var(--surface-secondary, #f0eef4);
+}
+
+.photo-stack-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.photo-stack-counter {
+  min-width: 48px;
+
+  color: var(--text-primary, #242126);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 699px) {
+  .photo-stack-section {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 8px 24px;
+    margin-top: 0;
+    gap: 6px;
+  }
+
+  .photo-stack-stage {
+    width: 100%;
+    max-width: 290px;
+    height: 270px;
+  }
+
+  .photo-stack-card {
+    width: min(68%, 195px);
+    padding: 8px 8px 0;
+  }
+
+  .photo-stack-caption {
+    flex-basis: 38px;
+    font-size: 11px;
+  }
+
+  .photo-stack-navigation {
+    gap: 22px;
+  }
+}
+
+/* ========================================
+   VERY NARROW PHONES
+======================================== */
+
+@media (max-width: 340px) {
+  .photo-stack-section {
+    padding-inline: 4px;
+  }
+
+  .photo-stack-stage {
+    max-width: 270px;
+    height: 250px;
+  }
+
+  .photo-stack-card {
+    width: 68%;
+    padding: 7px 7px 0;
+  }
+
+  .photo-stack-caption {
+    flex-basis: 35px;
+    font-size: 10px;
+  }
+
+  .photo-stack-navigation {
+    gap: 18px;
+  }
+
+  .photo-stack-arrow {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+}
+
+/* ========================================
+   DESKTOP
+======================================== */
+
+@media (min-width: 700px) {
+  .photo-stack-section {
+    padding: 0 20px 30px;
+    margin-top: 0;
+    gap: 10px;
+  }
+
+  .photo-stack-stage {
+    width: 340px;
+    height: 330px;
+  }
+
+  .photo-stack-card {
+    width: 220px;
+    padding: 10px 10px 0;
+  }
+
+  .photo-stack-caption {
+    flex-basis: 46px;
+    font-size: 12px;
+  }
+
+  .photo-stack-navigation {
+    gap: 30px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-stack-arrow {
+    transition: none;
+  }
+}
+
+
+/* Slightly lower arrow controls on smaller phones */
+@media (max-width: 380px) {
+  .photo-stack-navigation {
+    margin-top: 8px;
+  }
+}
+
+@media (min-width: 381px) and (max-width: 699px) {
+  .photo-stack-navigation {
+    margin-top: 6px;
+  }
+}
+

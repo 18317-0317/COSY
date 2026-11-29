@@ -1,4 +1,5 @@
 
+import { playSound } from '../services/soundManager'
 import { useEffect, useMemo, useState } from 'react'
 import type React from 'react'
 import {
@@ -16,6 +17,7 @@ import {
   type FurnitureItem,
 } from '../data/sampleContent'
 import { getTranslations, type Language } from '../i18n/language'
+import { PhotoStackShuffle } from '../components/PhotoStackShuffle'
 import './ExploreScreen.css'
 
 type ExploreScreenProps = {
@@ -181,20 +183,10 @@ export function ExploreScreen({
           </div>
 
           {filteredFurniture.length > 0 ? (
-            <div className="popular-carousel">
-              {filteredFurniture.map((item, index) => (
-                <button
-                  type="button"
-                  className="popular-card explore-animated-card"
-                  key={item.name}
-                  style={{ '--i': index } as React.CSSProperties}
-                  onClick={() => setSelectedFurniture(item)}
-                >
-                  <img src={item.image} alt={item.name} />
-                  <span>{item.name}</span>
-                </button>
-              ))}
-            </div>
+            <PhotoStackShuffle
+              items={filteredFurniture}
+              onSelectFurniture={setSelectedFurniture}
+            />
           ) : (
             <div className="explore-empty-state">
               <p>{t.noMatches}</p>
@@ -406,20 +398,10 @@ export function ExploreScreen({
                 </div>
               </>
             ) : (
-              <div className="popular-carousel">
-                {filteredFurniture.map((item, index) => (
-                  <button
-                    type="button"
-                    className="popular-card explore-animated-card"
-                    key={item.name}
-                    style={{ '--i': index } as React.CSSProperties}
-                    onClick={() => setSelectedFurniture(item)}
-                  >
-                    <img src={item.image} alt={item.name} />
-                    <span>{item.name}</span>
-                  </button>
-                ))}
-              </div>
+              <PhotoStackShuffle
+                items={filteredFurniture}
+                onSelectFurniture={setSelectedFurniture}
+              />
             )}
           </section>
         </>
@@ -429,7 +411,10 @@ export function ExploreScreen({
       {selectedFurniture && (
         <div
           className="furniture-detail-backdrop"
-          onClick={() => setSelectedFurniture(null)}
+          onClick={() => {
+            playSound('close')
+            setSelectedFurniture(null)
+          }}
         >
           <section
             className="furniture-detail"
@@ -442,7 +427,10 @@ export function ExploreScreen({
               className="furniture-detail-close"
               type="button"
               aria-label={t.closeDetails}
-              onClick={() => setSelectedFurniture(null)}
+              onClick={() => {
+                playSound('close')
+                setSelectedFurniture(null)
+              }}
             >
               <X size={21} />
             </button>
@@ -485,6 +473,7 @@ export function ExploreScreen({
                   className="furniture-detail-ar"
                   type="button"
                   onClick={() => {
+                    playSound('success')
                     onAddToARView(selectedFurniture.modelPath!)
                     setSelectedFurniture(null)
                   }}
@@ -497,7 +486,10 @@ export function ExploreScreen({
               <button
                 className="furniture-detail-done"
                 type="button"
-                onClick={() => setSelectedFurniture(null)}
+                onClick={() => {
+                  playSound('close')
+                  setSelectedFurniture(null)
+                }}
               >
                 <ArrowLeft size={17} />
                 {t.backToExplore}
@@ -505,7 +497,8 @@ export function ExploreScreen({
             </div>
           </section>
         </div>
-      )}
-    </section>
+      )
+      }
+    </section >
   )
 }
