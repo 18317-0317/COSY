@@ -2,7 +2,6 @@ import {
   Camera,
   CaretRight,
   Check,
-  GearSix,
   Globe,
   Hand,
   Info,
@@ -28,7 +27,7 @@ type Theme = 'light' | 'dark'
 
 type CameraStatus = 'granted' | 'denied' | 'prompt' | 'unsupported'
 
-type DialogType = 'camera' | 'howToUse' | 'clearProjects' | 'projectInfo' | null
+type DialogType = 'camera' | 'howToUse' | 'clearProjects' | null
 
 type SettingRowProps = {
   icon: ReactNode
@@ -65,6 +64,7 @@ function SettingRow({
 
 type SettingsScreenProps = {
   onOpenFAQ: () => void
+  onOpenProjectJourney: () => void
   theme: Theme
   onChangeTheme: (theme: Theme) => void
   language: Language
@@ -216,6 +216,7 @@ const dialogText = {
 
 export function SettingsScreen({
   onOpenFAQ,
+  onOpenProjectJourney,
   theme,
   onChangeTheme,
   language,
@@ -232,7 +233,9 @@ export function SettingsScreen({
 
   const t = getTranslations(language)
   const s = t.settings
-
+  const selectedLanguage =
+    languageOptions.find((option) => option.value === language)?.label ??
+    'English'
   const d =
     language === 'zh-CN'
       ? dialogText['zh-CN']
@@ -240,9 +243,7 @@ export function SettingsScreen({
         ? dialogText.ms
         : dialogText.en
 
-  const selectedLanguage =
-    languageOptions.find((option) => option.value === language)?.label ??
-    'English'
+
 
   const cameraStatusLabel = cameraStatus
     ? {
@@ -387,12 +388,14 @@ export function SettingsScreen({
         {message}
       </p>
 
+
       <section
         className="settings-group"
         aria-labelledby="preferences-title"
       >
         <h2 id="preferences-title">{s.preferences}</h2>
 
+        {/* Language selection */}
         <SettingRow
           icon={<Globe size={21} />}
           label={s.language}
@@ -404,6 +407,7 @@ export function SettingsScreen({
           }}
         />
 
+        {/* Appearance selection */}
         <SettingRow
           icon={<Palette size={21} />}
           label={s.appearance}
@@ -415,6 +419,7 @@ export function SettingsScreen({
           }}
         />
       </section>
+
 
       <section className="settings-group" aria-labelledby="camera-title">
         <h2 id="camera-title">{s.cameraGroup}</h2>
@@ -485,12 +490,12 @@ export function SettingsScreen({
         <h2 id="about-title">{s.about}</h2>
 
         <SettingRow
-          icon={<GearSix size={21} />}
+          icon={<Info size={21} />}
           label={s.projectInformation}
+          detail="Discover the story behind COSY"
           onClick={() => {
-            setMessage('')
             playSound('open')
-            setActiveDialog('projectInfo')
+            onOpenProjectJourney()
           }}
         />
       </section>
@@ -867,52 +872,6 @@ export function SettingsScreen({
         </div>
       )}
 
-      {/* Project information */}
-      {activeDialog === 'projectInfo' && (
-        <div
-          className="appearance-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              playSound('close')
-              closeDialog()
-            }
-          }}
-        >
-          <section
-            className="appearance-dialog feature-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-info-title"
-          >
-            <button
-              className="appearance-close"
-              type="button"
-              aria-label={d.close}
-              onClick={closeDialog}
-            >
-              <X size={20} />
-            </button>
-
-            <span className="appearance-dialog__icon">
-              <GearSix size={24} />
-            </span>
-
-            <h2 id="project-info-title">{d.projectTitle}</h2>
-            <p className="appearance-description">
-              {d.projectDescription}
-            </p>
-            <p className="feature-dialog__note">{d.projectDisclaimer}</p>
-
-            <button
-              className="appearance-done"
-              type="button"
-              onClick={closeDialog}
-            >
-              {d.done}
-            </button>
-          </section>
-        </div>
-      )}
 
       {/* Gesture controls tutorial carousel */}
       {gestureTutorialOpen && (

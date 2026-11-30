@@ -17,6 +17,7 @@ import { ProductDetailsScreen } from './screens/ProductDetailsScreen'
 import { SelectProjectScreen } from './screens/SelectProjectScreen'
 import { ProjectDetailsScreen } from './screens/ProjectDetailsScreen'
 import type { CatalogProduct } from './data/furnitureCatalog'
+import { ProjectJourneyScreen } from './screens/ProjectJourneyScreen'
 import './App.css'
 import { playSound } from './services/soundManager'
 import {
@@ -502,6 +503,9 @@ function App() {
               playSound('open')
               setActiveScreen('faq')
             }}
+            onOpenProjectJourney={() => {
+              setActiveScreen('project-journey')
+            }}
             theme={theme}
             onChangeTheme={setTheme}
             language={language}
@@ -509,7 +513,15 @@ function App() {
             onClearLocalProjects={handleClearLocalProjects}
           />
         )}
-
+        {activeScreen === 'project-journey' && (
+          <ProjectJourneyScreen
+            theme={theme}
+            onBack={() => {
+              playSound('close')
+              setActiveScreen('settings')
+            }}
+          />
+        )}
         {activeScreen === 'faq' && (
           <FaqScreen
             onBack={() => {
@@ -561,6 +573,7 @@ function App() {
 
       {activeScreen !== 'placement' &&
         activeScreen !== 'faq' &&
+        activeScreen !== 'project-journey' &&
         activeScreen !== 'inspired' &&
         activeScreen !== 'create-design' &&
         activeScreen !== 'edit-design' &&
