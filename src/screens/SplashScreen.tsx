@@ -1,6 +1,8 @@
+﻿import { useEffect } from 'react';
 
 import "./SplashScreen.css";
-import BouncingShapesLoader from "./BouncingShapesLoader";
+import BouncingShapesLoader from "./BouncingShapesLoader";
+import { playSound } from '../services/soundManager';
 
 type Theme = "light" | "dark";
 
@@ -9,6 +11,9 @@ interface SplashScreenProps {
 }
 
 export default function SplashScreen({ theme }: SplashScreenProps) {
+  useEffect(() => {
+    playSound("reward", { volume: 0.30 });
+  }, []);
   return (
     <div
       className="splash-screen"
@@ -49,3 +54,6 @@ export default function SplashScreen({ theme }: SplashScreenProps) {
     </div>
   );
 }
+
+
+

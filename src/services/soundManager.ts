@@ -1,5 +1,4 @@
-
-import { createUISFX } from 'uisfx'
+﻿import { createUISFX } from 'uisfx'
 
 // Create one shared COSY sound player.
 export const cosySounds = createUISFX({
@@ -11,8 +10,9 @@ export const cosySounds = createUISFX({
 // Reusable sound controls.
 export function playSound(
     cue: Parameters<typeof cosySounds.play>[0],
+    options?: Parameters<typeof cosySounds.play>[1],
 ) {
-    cosySounds.play(cue)
+    cosySounds.play(cue, options)
 }
 
 export function setSoundVolume(volume: number) {
