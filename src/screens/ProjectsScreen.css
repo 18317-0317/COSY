@@ -465,3 +465,57 @@
     text-shadow: none;
   }
 }
+
+
+/* ========================================
+   MOBILE PROJECT CARD LAYOUT FIX
+   ======================================== */
+
+@media (max-width: 699px) {
+
+  .large-project-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  /* Room information */
+  .large-project-card__details {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+  }
+
+  .large-project-card h2 {
+    font-size: 23px;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .large-project-card p {
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  /* Action buttons */
+  .large-project-card__actions {
+    display: flex;
+    width: 100%;
+    flex: none;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(6px, 2vw, 8px);
+  }
+
+  .project-open-button,
+  .project-edit-button,
+  .project-delete-button {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+  }
+}

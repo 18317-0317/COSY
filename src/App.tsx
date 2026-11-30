@@ -1,4 +1,4 @@
-
+import SplashScreen from "./screens/SplashScreen";
 import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   BottomNavigation,
@@ -118,7 +118,8 @@ function loadCreatedProjects(): CreatedProject[] {
 function App() {
   const [activeScreen, setActiveScreen] = useState('home')
   const [language, setLanguage] = useState<Language>(getInitialLanguage)
-
+  const [theme, setTheme] = useState<Theme>(loadTheme);
+  const [showSplash, setShowSplash] = useState(true);
   useEffect(() => {
     try {
       localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
@@ -126,7 +127,15 @@ function App() {
       // Language selection still works for this session.
     }
   }, [language])
+  useEffect(() => {
+    const splashTimer = window.setTimeout(() => {
+      setShowSplash(false);
+    }, 1800);
 
+    return () => {
+      window.clearTimeout(splashTimer);
+    };
+  }, []);
   const navigationItems = getNavigationItems(language)
 
   // Handle page transitions triggered by the bottom navigation.
@@ -162,7 +171,7 @@ function App() {
   }
 
 
-  const [theme, setTheme] = useState<Theme>(loadTheme)
+
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -395,6 +404,10 @@ function App() {
   function handleStartCreatingFromSelection() {
     setProjectToEdit(null)
     setActiveScreen('create-design')
+  }
+
+  if (showSplash) {
+    return <SplashScreen theme={theme} />;
   }
 
   return (
