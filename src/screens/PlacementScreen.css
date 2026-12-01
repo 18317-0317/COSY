@@ -1,4 +1,4 @@
-.camera-permission-page { display: grid; min-height: 100svh; padding: 20px; background: #f8f7fc; }
+﻿.camera-permission-page { display: grid; min-height: 100svh; padding: 20px; background: #f8f7fc; }
 .placement-back { display: inline-flex; width: max-content; align-items: center; gap: 7px; align-self: start; padding: 9px 13px; border: 0; border-radius: 999px; background: #f0edf4; color: #242126; font-weight: 700; }
 .permission-card { display: grid; width: min(100%, 460px); align-self: center; justify-self: center; padding: 30px 22px; text-align: center; }
 .permission-icon { display: grid; width: 112px; height: 112px; margin: 0 auto 27px; place-items: center; border: 1px solid #e2d9ee; border-radius: 50%; background: #f0e9fc; color: #9b5cf2; }
@@ -171,3 +171,477 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
+
+/* ========================================
+   PLACEMENT SCREEN â€” UPDATED RESPONSIVE UI
+   ======================================== */
+
+/* Keep the title centred regardless of the back button */
+.placement-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  justify-content: flex-start;
+  min-height: 76px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+}
+
+.placement-header > div {
+  position: absolute;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 120px);
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.placement-header > button {
+  position: relative;
+  z-index: 2;
+}
+
+/* Two matching indicator panels */
+.scale-indicator,
+.rotation-indicator {
+  position: absolute;
+  z-index: 3;
+  top: 105px;
+  right: 16px;
+  left: auto;
+  width: 180px;
+  height: 96px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(25, 32, 29, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.scale-indicator {
+  padding: 12px;
+}
+
+.rotation-indicator {
+  top: 211px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.rotation-indicator__content {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.rotation-indicator__content span {
+  white-space: nowrap;
+}
+
+/* Keep the furniture lock button at bottom-right */
+.lock-control {
+  right: 16px;
+  bottom: 18px;
+  left: auto;
+  transform: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 420px) {
+  .placement-header {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .placement-header h1 {
+    font-size: 15px;
+  }
+
+  .placement-header p {
+    font-size: 7px;
+  }
+
+  .scale-indicator,
+  .rotation-indicator {
+    right: 12px;
+    width: min(170px, calc(100vw - 24px));
+  }
+
+  .scale-indicator {
+    top: 100px;
+  }
+
+  .rotation-indicator {
+    top: 205px;
+  }
+
+  .lock-control {
+    right: 12px;
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}
+/* Improve heading readability over the live camera */
+.placement-header > div {
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.placement-header p,
+.placement-header h1 {
+  color: #171717;
+  text-shadow: none;
+}
+
+/* Extra compact layout for narrow phones (320pxâ€“360px) */
+@media (max-width: 360px) {
+  .placement-header {
+    min-height: 70px;
+    padding: 10px;
+  }
+
+  .placement-header > div {
+    max-width: calc(100% - 90px);
+    padding: 6px 9px;
+  }
+
+  .placement-header h1 {
+    font-size: 13px;
+  }
+
+  .placement-header p {
+    font-size: 7px;
+  }
+
+  /* Keep Gesture Mode on the left */
+  .gesture-status {
+    top: 88px;
+    left: 10px;
+    max-width: calc(100vw - 165px);
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .gesture-status strong {
+    font-size: 10px;
+  }
+
+  /* Smaller matching indicator panels */
+  .scale-indicator,
+  .rotation-indicator {
+    right: 10px;
+    width: 136px;
+    height: 82px;
+    border-radius: 14px;
+  }
+
+  .scale-indicator {
+    top: 115px;
+    padding: 9px;
+  }
+
+  .scale-indicator__header {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .scale-indicator__header span {
+    font-size: 7px;
+  }
+
+  .scale-indicator__header strong {
+    font-size: 18px;
+  }
+
+  .scale-indicator__track {
+    height: 6px;
+  }
+
+  .scale-indicator__labels {
+    margin-top: 5px;
+    font-size: 7px;
+  }
+
+  .rotation-indicator {
+    top: 207px;
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .rotation-indicator__icon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .rotation-indicator__content span {
+    font-size: 7px;
+  }
+
+  .rotation-indicator__content strong {
+    font-size: 18px;
+  }
+
+  /* Give the bottom controls a little more breathing room */
+  .placement-controls {
+    right: 10px;
+    left: 10px;
+    gap: 5px;
+  }
+
+  .placement-controls button {
+    min-height: 43px;
+    border-radius: 13px;
+  }
+
+  .placement-controls .control-main {
+    gap: 3px;
+    font-size: 9px;
+  }
+
+  .lock-control {
+    right: 10px;
+    min-height: 40px;
+    padding: 0 11px;
+    font-size: 11px;
+  }
+}
+
+/* Medium mobile layout: 361pxâ€“440px */
+@media (min-width: 361px) and (max-width: 440px) {
+
+  .gesture-status {
+    top: 88px;
+    left: 12px;
+    max-width: calc(100vw - 205px);
+    gap: 7px;
+    padding: 9px 10px;
+  }
+
+  .gesture-status strong {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .gesture-status small {
+    font-size: 7px;
+  }
+
+  .scale-indicator,
+  .rotation-indicator {
+    right: 12px;
+    width: clamp(150px, 38vw, 160px);
+    height: 86px;
+    border-radius: 15px;
+  }
+
+  .scale-indicator {
+    top: 112px;
+    padding: 10px;
+  }
+
+  .scale-indicator__header {
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .scale-indicator__header span {
+    font-size: 8px;
+  }
+
+  .scale-indicator__header strong {
+    font-size: 20px;
+  }
+
+  .rotation-indicator {
+    top: 207px;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .rotation-indicator__icon {
+    width: 31px;
+    height: 31px;
+  }
+
+  .rotation-indicator__content span {
+    font-size: 7px;
+  }
+
+  .rotation-indicator__content strong {
+    font-size: 19px;
+  }
+}
+
+/* COSY branded text selection on camera permission screen */
+.camera-permission-page ::selection {
+  background: #9b5cf2;
+  color: #ffffff;
+}
+
+/* Camera permission screen â€” dark mode */
+:root[data-theme='dark'] .camera-permission-page {
+  background: #17131f;
+  color: #f5f1fa;
+}
+
+:root[data-theme='dark'] .camera-permission-page .permission-card h1 {
+  color: #f5f1fa;
+}
+
+:root[data-theme='dark'] .camera-permission-page .screen-eyebrow {
+  color: #c5a3ff;
+}
+
+:root[data-theme='dark'] .camera-permission-page .permission-card > p:not(.screen-eyebrow) {
+  color: #c2b8d0;
+}
+
+:root[data-theme='dark'] .camera-permission-page .placement-back {
+  background: #30263d;
+  color: #f5f1fa;
+}
+
+:root[data-theme='dark'] .camera-permission-page ::selection {
+  background: #9b5cf2;
+  color: #ffffff;
+}
+/* Keep Not now readable in dark mode */
+:root[data-theme='dark'] .camera-permission-page .placement-secondary {
+  color: #f5f1fa;
+}
+
+/* COSY screenshot capture button */
+.screenshot-control {
+  position: absolute;
+  z-index: 4;
+  right: 16px;
+  bottom: 145px;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 3px solid rgba(255,255,255,.9);
+  border-radius: 50%;
+  background: #9b5cf2;
+  color: #fff;
+  box-shadow: 0 5px 18px rgba(0,0,0,.3);
+  cursor: pointer;
+}
+
+.screenshot-control:active {
+  transform: scale(.94);
+}
+
+/* Captured photo preview */
+.photo-preview-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15,12,20,.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.photo-preview-panel {
+  width: min(100%, 520px);
+  max-height: 90svh;
+  overflow-y: auto;
+  padding: 18px;
+  border-radius: 22px;
+  background: #fff;
+  color: #242126;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+
+.photo-preview-panel h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.photo-preview-panel img {
+  display: block;
+  width: 100%;
+  max-height: 60svh;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #f2eff5;
+}
+
+.photo-preview-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.photo-preview-actions button,
+.photo-preview-actions a {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.photo-retake {
+  border: 1px solid #ded6e8;
+  background: #fff;
+  color: #242126;
+}
+
+.photo-save {
+  border: 0;
+  background: #9b5cf2;
+  color: #fff;
+}
+
+.capture-error {
+  position: absolute;
+  z-index: 10;
+  right: 16px;
+  bottom: 145px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #8a3829;
+  color: #fff;
+  font-size: 12px;
+}
+
+.capture-error button {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .screenshot-control {
+    right: 12px;
+    bottom: 145px;
+  }
+}
+

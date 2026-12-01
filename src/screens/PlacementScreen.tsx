@@ -1,4 +1,4 @@
-
+﻿
 import { Canvas } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import {
@@ -238,7 +238,10 @@ function ChairCanvas({
     <Canvas
       className="placement-three"
       camera={{ position: [0, 0, 3.4], fov: 42 }}
-      gl={{ alpha: true }}
+      gl={{
+      alpha: true,
+      preserveDrawingBuffer: true,
+    }}
     >
       <ambientLight intensity={2.2} />
       <directionalLight position={[2, 3, 4]} intensity={2.8} />
@@ -308,6 +311,8 @@ export function PlacementScreen({
     'Start the camera to preview the chair. This is a camera-assisted overlay, not spatial AR.',
   )
   const [cameraDiagnostic, setCameraDiagnostic] = useState('')
+  const [capturedPhoto, setCapturedPhoto] = useState<string | null>(null)
+  const [captureError, setCaptureError] = useState('')
 
   const updateTransform = useCallback((update: Partial<Transform>) => {
     if (objectStateRef.current === 'locked') return
@@ -355,7 +360,7 @@ export function PlacementScreen({
 
       stopResources()
 
-      setCameraDiagnostic(`Stage: ${stage} · [${name}] ${message}`)
+      setCameraDiagnostic(`Stage: ${stage} Â· [${name}] ${message}`)
 
       setCameraState(
         name === 'NotAllowedError' || name === 'SecurityError'
@@ -535,7 +540,7 @@ export function PlacementScreen({
             setAction(
               objectStateRef.current === 'locked'
                 ? 'Position locked'
-                : 'Hand not detected · use touch controls',
+                : 'Hand not detected Â· use touch controls',
             )
 
             previousAngleRef.current = null
@@ -593,11 +598,11 @@ export function PlacementScreen({
                   setAction('Position locked')
                 } else {
                   setAction(
-                    'Two hands detected · move hands apart or together',
+                    'Two hands detected Â· move hands apart or together',
                   )
                 }
               } else if (!lockedNow) {
-                setAction('Two hands detected · preparing scale')
+                setAction('Two hands detected Â· preparing scale')
               }
 
               previousHandDistanceRef.current = currentDistance
@@ -702,7 +707,7 @@ export function PlacementScreen({
                     pinchActiveRef.current = true
                     previousPinchDistanceRef.current = pinchDistance
 
-                    setAction('Pinch detected · move fingers to scale')
+                    setAction('Pinch detected Â· move fingers to scale')
                   } else {
                     const previousPinch =
                       previousPinchDistanceRef.current
@@ -721,8 +726,8 @@ export function PlacementScreen({
 
                         setAction(
                           difference > 0
-                            ? 'Pinch scaling · furniture larger'
-                            : 'Pinch scaling · furniture smaller',
+                            ? 'Pinch scaling Â· furniture larger'
+                            : 'Pinch scaling Â· furniture smaller',
                         )
                       }
                     } else if (lockedNow) {
@@ -758,10 +763,10 @@ export function PlacementScreen({
                             stableDifference * ROTATION_SENSITIVITY,
                         })
 
-                        setAction('Rotating furniture · keep turning your wrist')
+                        setAction('Rotating furniture Â· keep turning your wrist')
                       }
                     } else {
-                      setAction('Open hand detected · rotate your wrist')
+                      setAction('Open hand detected Â· rotate your wrist')
                     }
 
                     previousAngleRef.current = currentAngle
@@ -769,10 +774,10 @@ export function PlacementScreen({
                     previousAngleRef.current = null
 
                     if (lockedNow) {
-                      setAction('Position locked · thumbs down to unlock')
+                      setAction('Position locked Â· thumbs down to unlock')
                     } else if (signal.kind === 'neutral') {
                       setAction(
-                        'Hand detected · use pinch, open palm or touch controls',
+                        'Hand detected Â· use pinch, open palm or touch controls',
                       )
                     } else {
                       setAction('Hand detected')
@@ -855,6 +860,72 @@ export function PlacementScreen({
     }
   }, [cameraState, failCamera, startTracking])
 
+  const capturePhoto = () => {
+    const video = videoRef.current
+    const furnitureCanvas = document.querySelector(
+      '.placement-three canvas',
+    ) as HTMLCanvasElement | null
+
+    if (!video || !furnitureCanvas || video.readyState < 2) {
+      setCaptureError('Camera or furniture preview is not ready. Please try again.')
+      return
+    }
+
+    try {
+      const width = video.videoWidth
+      const height = video.videoHeight
+
+      if (!width || !height) {
+        setCaptureError('Camera is not ready yet.')
+        return
+      }
+
+      const outputCanvas = document.createElement('canvas')
+      outputCanvas.width = width
+      outputCanvas.height = height
+
+      const context = outputCanvas.getContext('2d')
+
+      if (!context) {
+        setCaptureError('Unable to create the photo.')
+        return
+      }
+
+      // Match the camera preview's object-fit: cover behaviour.
+      const scale = Math.max(
+        width / video.clientWidth,
+        height / video.clientHeight,
+      )
+
+      const drawWidth = video.clientWidth * scale
+      const drawHeight = video.clientHeight * scale
+
+      context.drawImage(
+        video,
+        (width - drawWidth) / 2,
+        (height - drawHeight) / 2,
+        drawWidth,
+        drawHeight,
+      )
+
+      // Add the 3D furniture over the camera image.
+      context.drawImage(
+        furnitureCanvas,
+        0,
+        0,
+        width,
+        height,
+      )
+
+      const photo = outputCanvas.toDataURL('image/png')
+
+      setCaptureError('')
+      setCapturedPhoto(photo)
+    } catch (error) {
+      console.error('COSY photo capture failed:', error)
+      setCaptureError('Photo capture failed. Please try again.')
+    }
+  }
   const startCamera = async () => {
     stopResources()
     setCameraDiagnostic('')
@@ -862,7 +933,7 @@ export function PlacementScreen({
     if (!navigator.mediaDevices?.getUserMedia) {
       setCameraState('unavailable')
       setCameraDiagnostic(
-        'Stage: getUserMedia · [UnsupportedError] navigator.mediaDevices.getUserMedia is unavailable in this browser.',
+        'Stage: getUserMedia Â· [UnsupportedError] navigator.mediaDevices.getUserMedia is unavailable in this browser.',
       )
       return
     }
@@ -1064,7 +1135,7 @@ export function PlacementScreen({
           <h1>Camera preview</h1>
         </div>
 
-        <span className="preview-label">Not spatial AR</span>
+
       </header>
 
       <div className={`gesture-status gesture-status--${tracking}`}>
@@ -1084,40 +1155,42 @@ export function PlacementScreen({
         </div>
       </div>
       <div className="scale-indicator">
-        <div className="scale-indicator__header">
-          <span>OBJECT SCALE</span>
-          <strong>{scalePercentage}%</strong>
-        </div>
-        <div className="rotation-indicator">
-          <div className="rotation-indicator__icon">
-            <ArrowsClockwise size={20} />
-          </div>
+  <div className="scale-indicator__header">
+    <span>OBJECT SCALE</span>
+    <strong>{scalePercentage}%</strong>
+  </div>
 
-          <div className="rotation-indicator__content">
-            <span>OBJECT ROTATION</span>
-            <strong>{rotationDegrees}°</strong>
-          </div>
-        </div>
-        <div
-          className="scale-indicator__track"
-          role="progressbar"
-          aria-label="Furniture scale"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={scalePercentage}
-        >
-          <div
-            className="scale-indicator__fill"
-            style={{ width: `${scalePercentage}%` }}
-          />
-        </div>
+  <div
+    className="scale-indicator__track"
+    role="progressbar"
+    aria-label="Furniture scale"
+    aria-valuemin={0}
+    aria-valuemax={100}
+    aria-valuenow={scalePercentage}
+  >
+    <div
+      className="scale-indicator__fill"
+      style={{ width: `${scalePercentage}%` }}
+    />
+  </div>
 
-        <div className="scale-indicator__labels">
-          <span>MIN</span>
-          <span>MAX</span>
-        </div>
-      </div>
-      <p className="placement-detail">{detail}</p>
+  <div className="scale-indicator__labels">
+    <span>MIN</span>
+    <span>MAX</span>
+  </div>
+</div>
+
+<div className="rotation-indicator">
+  <div className="rotation-indicator__icon">
+    <ArrowsClockwise size={20} />
+  </div>
+
+  <div className="rotation-indicator__content">
+    <span>OBJECT ROTATION</span>
+    <strong>{rotationDegrees}&#176;</strong>
+  </div>
+</div>
+<p className="placement-detail">{detail}</p>
 
       <div
         className="placement-controls"
@@ -1193,7 +1266,16 @@ export function PlacementScreen({
         </button>
       </div>
 
-      <button
+            <button
+        className="screenshot-control"
+        type="button"
+        onClick={capturePhoto}
+        aria-label="Take a photo"
+        title="Take a photo"
+      >
+        <Camera size={23} weight="bold" />
+      </button>
+<button
         className={`lock-control${locked ? ' lock-control--active' : ''}`}
         type="button"
         onClick={() =>
@@ -1206,6 +1288,53 @@ export function PlacementScreen({
         {locked ? <LockOpen size={19} /> : <Lock size={19} />}
         {locked ? 'Unlock furniture' : 'Lock furniture'}
       </button>
+      {capturedPhoto && (
+        <div className="photo-preview-overlay">
+          <div className="photo-preview-panel">
+            <h2>Your COSY Photo</h2>
+
+            <img
+              src={capturedPhoto}
+              alt="Captured furniture placement"
+            />
+
+            <div className="photo-preview-actions">
+              <button
+                type="button"
+                className="photo-retake"
+                onClick={() => setCapturedPhoto(null)}
+              >
+                Retake
+              </button>
+
+              <a
+                className="photo-save"
+                href={capturedPhoto}
+                download={`cosy-furniture-${Date.now()}.png`}
+              >
+                <Camera size={18} />
+                Save Photo
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {captureError && (
+        <div className="capture-error" role="alert">
+          {captureError}
+          <button
+            type="button"
+            onClick={() => setCaptureError('')}
+            aria-label="Dismiss error"
+          >
+            ×
+          </button>
+        </div>
+      )}
     </section>
   )
 }
+
+
+
