@@ -519,6 +519,35 @@
   color: #f5f1fa;
 }
 
+/* COSY floor grid toggle */
+.grid-control {
+  position: absolute;
+  z-index: 5;
+  right: 16px;
+  bottom: 207px;
+  padding: 9px 15px;
+  border: 1px solid rgba(155, 92, 242, 0.25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #7136b9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.grid-control:active {
+  transform: scale(0.95);
+}
+
+.grid-control[aria-pressed="false"] {
+  background: rgba(36, 33, 38, 0.82);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
 /* COSY screenshot capture button */
 .screenshot-control {
   position: absolute;
@@ -643,5 +672,10 @@
     right: 12px;
     bottom: 145px;
   }
+  .grid-control {
+  right: 12px;
+  bottom: 207px;
 }
+}
+
 

@@ -1,6 +1,6 @@
 ﻿
 import { Canvas } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { Grid, useGLTF } from '@react-three/drei'
 import {
   ArrowLeft,
   ArrowsClockwise,
@@ -23,7 +23,7 @@ import {
   useState,
 } from 'react'
 import type { PointerEvent } from 'react'
-import { Box3, Vector3 } from 'three'
+import { Box3, Mesh, Vector3 } from 'three'
 import { detectGesture } from '../services/gestureMath'
 import { HandTracker } from '../services/handTracker'
 import type { TrackedHand } from '../services/handTracker'
@@ -201,6 +201,14 @@ function ChairModel({
     const center = scaledBox.getCenter(new Vector3())
 
     clone.position.sub(center)
+
+    // Enable shadow casting and receiving on furniture meshes.
+    clone.traverse((child) => {
+      if (child instanceof Mesh) {
+        child.castShadow = true
+        child.receiveShadow = true
+      }
+    })
     clone.updateMatrixWorld(true)
 
     return clone
@@ -229,24 +237,64 @@ function ChairFallback() {
 function ChairCanvas({
   transform,
   modelPath,
+  showGrid,
 }: {
   transform: Transform
   modelPath: string
+  showGrid: boolean
 }) {
-
   return (
     <Canvas
       className="placement-three"
-      camera={{ position: [0, 0, 3.4], fov: 42 }}
+      camera={{ position: [0, 1.4, 3.4], fov: 42 }}
       gl={{
-      alpha: true,
-      preserveDrawingBuffer: true,
-    }}
+        alpha: true,
+        preserveDrawingBuffer: true,
+      }}
+      shadows
     >
-      <ambientLight intensity={2.2} />
-      <directionalLight position={[2, 3, 4]} intensity={2.8} />
+      <ambientLight intensity={1.5} />
+
+      <directionalLight
+        position={[2, 4, 3]}
+        intensity={2.2}
+        castShadow
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
+      />
+
+      {/* Shadow-catching floor */}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, -0.75, 0]}
+        receiveShadow
+      >
+        <planeGeometry args={[10, 10]} />
+        <shadowMaterial
+          transparent
+          opacity={0.22}
+        />
+      </mesh>
+
+      {/* COSY perspective floor grid */}
+      <Grid
+        position={[0, -0.745, 0]}
+        cellSize={0.25}
+        cellThickness={0.5}
+        cellColor="#c9b3e8"
+        sectionSize={1}
+        sectionThickness={1.2}
+        sectionColor="#9b5cf2"
+        visible={showGrid}
+        fadeDistance={6}
+        fadeStrength={1}
+        infiniteGrid
+      />
       <Suspense fallback={<ChairFallback />}>
-        <ChairModel transform={transform} modelPath={modelPath} />
+        <ChairModel
+          transform={transform}
+          modelPath={modelPath}
+        />
       </Suspense>
     </Canvas>
   )
@@ -313,6 +361,7 @@ export function PlacementScreen({
   const [cameraDiagnostic, setCameraDiagnostic] = useState('')
   const [capturedPhoto, setCapturedPhoto] = useState<string | null>(null)
   const [captureError, setCaptureError] = useState('')
+  const [showGrid, setShowGrid] = useState(true)
 
   const updateTransform = useCallback((update: Partial<Transform>) => {
     if (objectStateRef.current === 'locked') return
@@ -1105,7 +1154,7 @@ export function PlacementScreen({
         aria-hidden="true"
       />
 
-      <ChairCanvas transform={transform} modelPath={modelPath} />
+      <ChairCanvas transform={transform} modelPath={modelPath} showGrid={showGrid} />
 
       <div
         className="drag-surface"
@@ -1266,6 +1315,15 @@ export function PlacementScreen({
         </button>
       </div>
 
+      <button
+        className="grid-control"
+        type="button"
+        onClick={() => setShowGrid((current) => !current)}
+        aria-pressed={showGrid}
+        aria-label={showGrid ? "Hide floor grid" : "Show floor grid"}
+      >
+        Grid: {showGrid ? "ON" : "OFF"}
+      </button>
             <button
         className="screenshot-control"
         type="button"
@@ -1335,6 +1393,11 @@ export function PlacementScreen({
     </section>
   )
 }
+
+
+
+
+
 
 
 
